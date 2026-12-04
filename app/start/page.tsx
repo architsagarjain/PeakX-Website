@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, Gift, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
 import Logo from "@/components/site/logo";
 import LpVideo from "@/components/site/lp-video";
 import ApplyForm from "@/components/site/apply-form";
@@ -8,7 +8,6 @@ import Stories from "@/components/site/stories";
 import MobileCta from "@/components/site/mobile-cta";
 import { Faq, Guarantee } from "@/components/site/sections";
 import { faqs, landing, site } from "@/lib/config";
-import { stories } from "@/lib/stories";
 
 /* Landing page for Meta ads (peakx.in/start). One job: get qualified women to apply and book the
    ₹99 call. No site navigation, the form high on the page, and the ads' promise carried into the hero.
@@ -26,7 +25,7 @@ const CTA = "Book my ₹99 call";
 
 const steps = [
   { icon: ClipboardList, when: "3 minutes", title: "Apply", body: "Four quick questions about your goal and routine." },
-  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Call with Bhavika", body: "She reads your answers first, then plans it with you 1-on-1." },
+  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Call with Bhavika", body: "She reads your answers first, then plans it with you 1-on-1. Includes her guide and 1 month of the PeakX Dashboard, free." },
   { icon: Dumbbell, when: "2–3 days", title: "Your plan arrives", body: "Training and diet written for you, around the food you already eat." },
 ];
 
@@ -48,13 +47,12 @@ const included = [
 const lpFaqs = [
   { q: "What happens on the ₹99 call?", a: "A 30-minute video call with Bhavika. She reads your application first, then talks through your goal, routine and food, and tells you honestly whether coaching is right for you. If it isn't, you still leave with clear next steps." },
   faqs[0],
-  { q: "Why is the call ₹99 and not free?", a: "It keeps the calendar for people who are serious about starting, so Bhavika can give every call her full attention." },
+  { q: "Why is the call ₹99 and not free?", a: "It keeps the calendar for women who are serious about starting, so Bhavika can give every call her full attention. And you get more than the call: Bhavika's fat-loss guide and one month of the PeakX Dashboard are yours free, whether or not you join coaching." },
+  { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and after pregnancy, and builds the plan around it. Mention it in your application. She may ask you to check with your doctor first." },
   faqs[1],
   faqs[3],
   faqs[5],
 ];
-
-const realStories = stories.some((s) => s.type !== "placeholder");
 
 export default function StartPage() {
   return (
@@ -81,7 +79,7 @@ export default function StartPage() {
                 A workout and diet plan built around your routine, by a coach who has helped 500+ women. No crash diets, no hours in the gym.
               </p>
               <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
-              <p className="mt-3 text-sm text-white/55">3-minute application · 30-minute call with Bhavika</p>
+              <p className="mt-3 text-sm text-white/55">3-minute application · 30-minute call · free guide and 1 month of the PeakX Dashboard included</p>
               <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">
                 {landing.proof.map((p) => (
                   <li key={p} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
@@ -114,10 +112,25 @@ export default function StartPage() {
 
         {/* The application, with the reasons to trust it beside it */}
         <section id="apply" aria-labelledby="apply-title" className="scroll-mt-4 bg-black py-16 sm:py-24">
-          <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_520px] lg:gap-20">
+          {/* Phones: heading, form, then the extras. Desktop: heading and extras left, form right. */}
+          <div className="mx-auto grid max-w-[1320px] gap-x-20 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_520px] lg:grid-rows-[auto_1fr]">
             <div className="lg:pt-6">
               <h2 id="apply-title" className="t-display t-h2 max-w-[12ch]">Tell Bhavika about you.</h2>
               <p className="mt-5 max-w-[46ch] text-lg text-white/65">Four short steps. Then pick a time for your 30-minute 1-on-1 call for ₹99.</p>
+            </div>
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
+            </div>
+            <div>
+              <div className="rounded-[22px] border border-green/40 bg-green/[0.06] p-6">
+                <p className="font-bold">Your ₹99 call includes</p>
+                <ul className="mt-3 grid gap-2">
+                  {["30 minutes 1-on-1 with Bhavika", ...landing.callIncludes].map((t) => (
+                    <li key={t} className="flex items-start gap-3"><Gift className="mt-0.5 h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm text-white/55">Yours whether or not you join coaching.</p>
+              </div>
               <ul className="mt-8 grid gap-3">
                 {[
                   "Bhavika takes every call herself and reads your answers first",
@@ -127,13 +140,23 @@ export default function StartPage() {
                   <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-green text-ink"><Check className="h-3.5 w-3.5" aria-hidden /></span>{t}</li>
                 ))}
               </ul>
+              <p className="mt-8 text-sm font-semibold text-white/60">Plans for women with</p>
+              <ul aria-label="Conditions Bhavika coaches" className="mt-2 flex flex-wrap gap-2">
+                {landing.conditions.map((c) => (
+                  <li key={c} className="rounded-full bg-green px-4 py-1.5 text-sm font-bold text-ink">{c}</li>
+                ))}
+              </ul>
+              {site.whatsapp && (
+                <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Bhavika, I have a question before I book my call.")}`} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 font-semibold text-green underline-offset-4 hover:underline">
+                  <MessageCircle className="h-5 w-5" aria-hidden /> Questions first? WhatsApp Bhavika's team
+                </a>
+              )}
               <ul aria-label="Credentials" className="mt-8 flex flex-wrap gap-2">
                 {["Former national-level badminton player", "ISSA certified", "NASM / AFAA nutrition", "114K on Instagram"].map((c) => (
                   <li key={c} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/75">{c}</li>
                 ))}
               </ul>
             </div>
-            <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
           </div>
         </section>
 
@@ -167,7 +190,7 @@ export default function StartPage() {
           </div>
         </section>
 
-        {realStories && <Stories />}
+        <Stories />
         <div data-cta-zone><Guarantee /></div>
         <Faq items={lpFaqs} title="Before you book." />
 

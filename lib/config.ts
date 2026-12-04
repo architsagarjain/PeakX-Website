@@ -17,7 +17,8 @@ export const site = {
   bookingUrl: "https://topmate.io/fitwithbhavika/1601092",
   // Free guide for people who aren't ready yet.
   leadMagnetUrl: process.env.NEXT_PUBLIC_LEAD_MAGNET_URL ?? "https://www.instagram.com/fitwithbhavika/",
-  // WhatsApp number, digits only with country code (e.g. 919876543210). Fallback if the form fails.
+  // WhatsApp Business number, digits only with country code, e.g. "919876543210". Empty hides every
+  // WhatsApp button (the /start page's "Questions? WhatsApp us" link and the form's fallback link).
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
 };
 
@@ -28,6 +29,9 @@ export const landing = {
   video: { src: "/media/hero-m.mp4", poster: "/media/hero-poster-m.webp" },
   // video: { src: "/media/bhavika/intro.mp4", poster: "/media/bhavika/intro-poster.webp" },
   proof: ["500+ women coached", "Featured in Times Square, New York", "ISSA certified coach"],
+  // What every ₹99 call includes, joined or not. PLACEHOLDER: put the guide's real name here.
+  callIncludes: ["Bhavika's fat-loss guide, free", "1 month of the PeakX Dashboard, free"],
+  conditions: ["PCOS", "Thyroid", "Postpartum"],
 };
 
 export const faqs: { q: string; a: string }[] = [
