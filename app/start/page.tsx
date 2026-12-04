@@ -1,0 +1,192 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
+import Logo from "@/components/site/logo";
+import LpVideo from "@/components/site/lp-video";
+import ApplyForm from "@/components/site/apply-form";
+import Stories from "@/components/site/stories";
+import MobileCta from "@/components/site/mobile-cta";
+import { Faq, Guarantee } from "@/components/site/sections";
+import { faqs, landing, site } from "@/lib/config";
+import { stories } from "@/lib/stories";
+
+/* Landing page for Meta ads (peakx.in/start). One job: get qualified women to apply and book the
+   ₹99 call. No site navigation, the form high on the page, and the ads' promise carried into the hero.
+   Not indexed, so it doesn't compete with the home page in search. */
+
+export const metadata: Metadata = {
+  title: "Get fit without giving up roti | 1-on-1 coaching with Bhavika",
+  description: "A workout and diet plan built around your routine by Bhavika Agarwal, who has coached 500+ women. Apply in 3 minutes and book a 1-on-1 call for ₹99.",
+  alternates: { canonical: "/start" },
+  robots: { index: false, follow: true },
+  openGraph: { url: "/start", title: "Get fit without giving up roti · PeakX" },
+};
+
+const CTA = "Book my ₹99 call";
+
+const steps = [
+  { icon: ClipboardList, when: "3 minutes", title: "Apply", body: "Four quick questions about your goal and routine." },
+  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Call with Bhavika", body: "She reads your answers first, then plans it with you 1-on-1." },
+  { icon: Dumbbell, when: "2–3 days", title: "Your plan arrives", body: "Training and diet written for you, around the food you already eat." },
+];
+
+const reasons = [
+  ["Keep your roti", "Chole bhature, pizza night, Sunday biryani. You learn portions and balance, not a list of banned foods."],
+  ["Built around your day", "Home or gym, 30–45 minutes. Plans fit your calendar, your kitchen and your travel."],
+  ["A coach every week", "Weekly check-ins and WhatsApp access, so a bad week never turns into a lost month."],
+] as const;
+
+const included = [
+  { icon: Dumbbell, title: "Custom training plan", body: "Home or gym, matched to your level." },
+  { icon: UtensilsCrossed, title: "Custom diet plan", body: "Veg, non-veg, egg, Jain or vegan." },
+  { icon: Repeat, title: "Eating-out guide", body: "Canteens, weddings and travel." },
+  { icon: CalendarCheck, title: "Weekly check-ins", body: "Your plan adjusted every week." },
+  { icon: Video, title: "Form reviews", body: "Send a lift, get corrections." },
+  { icon: MessageCircle, title: "WhatsApp access", body: "Ask anything, any day." },
+];
+
+const lpFaqs = [
+  { q: "What happens on the ₹99 call?", a: "A 30-minute video call with Bhavika. She reads your application first, then talks through your goal, routine and food, and tells you honestly whether coaching is right for you. If it isn't, you still leave with clear next steps." },
+  faqs[0],
+  { q: "Why is the call ₹99 and not free?", a: "It keeps the calendar for people who are serious about starting, so Bhavika can give every call her full attention." },
+  faqs[1],
+  faqs[3],
+  faqs[5],
+];
+
+const realStories = stories.some((s) => s.type !== "placeholder");
+
+export default function StartPage() {
+  return (
+    <>
+      <header className="absolute inset-x-0 top-0 z-30">
+        <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8">
+          <Logo className="h-7 sm:h-8" />
+          <Link href="#apply" className="btn btn-green !hidden !min-h-[44px] !px-5 text-[0.9375rem] lg:!inline-flex">{CTA}</Link>
+        </div>
+      </header>
+
+      <main id="main">
+        {/* Hero: Bhavika's video, like the Reel that brought them here */}
+        <section aria-labelledby="lp-title" className="relative isolate bg-black lg:pb-24 lg:pt-28">
+          <div className="mx-auto grid max-w-[1320px] lg:grid-cols-[1fr_420px] lg:items-center lg:gap-20 lg:px-8">
+            <div className="relative lg:order-2">
+              <LpVideo src={landing.video.src} poster={landing.video.poster} className="h-[52svh] min-h-[290px] lg:aspect-[9/16] lg:h-auto lg:min-h-0 lg:rounded-[28px]" />
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(0deg,#000,rgb(0_0_0/0))] lg:hidden" />
+            </div>
+            <div className="relative z-10 -mt-20 px-4 pb-12 sm:px-8 lg:order-1 lg:mt-0 lg:px-0 lg:pb-0">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-green sm:text-sm">1-on-1 coaching with Bhavika Agarwal</p>
+              <h1 id="lp-title" className="t-display mt-3 max-w-[12ch] text-[clamp(2.1rem,6vw,5rem)] sm:mt-4">Get fit without giving up roti.</h1>
+              <p className="mt-4 max-w-[44ch] text-white/75 sm:mt-5 sm:text-lg">
+                A workout and diet plan built around your routine, by a coach who has helped 500+ women. No crash diets, no hours in the gym.
+              </p>
+              <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+              <p className="mt-3 text-sm text-white/55">3-minute application · 30-minute call with Bhavika</p>
+              <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">
+                {landing.proof.map((p) => (
+                  <li key={p} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
+                    <Check className="h-4 w-4 text-green" aria-hidden />{p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works, so the ₹99 step holds no surprises */}
+        <section aria-labelledby="how-title" className="border-y border-white/10 bg-carbon py-14 sm:py-20">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <h2 id="how-title" className="t-display t-h3 text-white/90">How it works</h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {steps.map(({ icon: Icon, when, title, body }, i) => (
+                <li key={title} className="grid grid-cols-[48px_1fr] gap-4 rounded-[22px] bg-carbon-2 p-6">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-green text-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+                  <div>
+                    <p className="text-sm font-semibold text-green">{i + 1}. {when}</p>
+                    <h3 className="t-display t-h3 mt-1">{title}</h3>
+                    <p className="mt-2 text-white/60">{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* The application, with the reasons to trust it beside it */}
+        <section id="apply" aria-labelledby="apply-title" className="scroll-mt-4 bg-black py-16 sm:py-24">
+          <div className="mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_520px] lg:gap-20">
+            <div className="lg:pt-6">
+              <h2 id="apply-title" className="t-display t-h2 max-w-[12ch]">Tell Bhavika about you.</h2>
+              <p className="mt-5 max-w-[46ch] text-lg text-white/65">Four short steps. Then pick a time for your 30-minute 1-on-1 call for ₹99.</p>
+              <ul className="mt-8 grid gap-3">
+                {[
+                  "Bhavika takes every call herself and reads your answers first",
+                  "Plans built from Indian home food: veg, Jain, egg or non-veg",
+                  "Miss your agreed target after doing the work? Coaching continues free",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-green text-ink"><Check className="h-3.5 w-3.5" aria-hidden /></span>{t}</li>
+                ))}
+              </ul>
+              <ul aria-label="Credentials" className="mt-8 flex flex-wrap gap-2">
+                {["Former national-level badminton player", "ISSA certified", "NASM / AFAA nutrition", "114K on Instagram"].map((c) => (
+                  <li key={c} className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/75">{c}</li>
+                ))}
+              </ul>
+            </div>
+            <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
+          </div>
+        </section>
+
+        {/* Objections the ads raise: food, time, and why pay for a coach */}
+        <section aria-labelledby="why-title" className="bg-paper py-20 text-ink sm:py-28">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <h2 id="why-title" className="t-display t-h2 max-w-[16ch]">Free plans are everywhere. Making one fit your life isn't.</h2>
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {reasons.map(([t, b]) => (
+                <div key={t} className="rounded-[24px] bg-white p-8">
+                  <h3 className="t-display t-h3">{t}</h3>
+                  <p className="mt-3 text-ink/65">{b}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="inc-title" className="bg-black py-20 sm:py-28">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <h2 id="inc-title" className="t-display t-h2 max-w-[14ch]">What coaching includes</h2>
+            <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {included.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="grid grid-cols-[44px_1fr] items-start gap-4 rounded-[20px] border border-white/12 p-5">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-green"><Icon className="h-5 w-5" aria-hidden /></span>
+                  <div><h3 className="font-bold">{title}</h3><p className="text-white/60">{body}</p></div>
+                </li>
+              ))}
+            </ul>
+            <Link href="#apply" className="btn btn-green mt-10">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+          </div>
+        </section>
+
+        {realStories && <Stories />}
+        <div data-cta-zone><Guarantee /></div>
+        <Faq items={lpFaqs} title="Before you book." />
+
+        <section aria-labelledby="final-title" data-cta-zone className="bg-carbon py-20 text-center sm:py-28">
+          <div className="mx-auto max-w-[760px] px-4 sm:px-8">
+            <h2 id="final-title" className="t-display t-h2">You don't have to figure it out alone.</h2>
+            <p className="mx-auto mt-5 max-w-[44ch] text-lg text-white/65">Apply in 3 minutes and talk to Bhavika 1-on-1 for ₹99.</p>
+            <Link href="#apply" className="btn btn-green mt-8">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-black pb-28 pt-10 text-sm text-white/50 md:pb-10">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+          <p>© {new Date().getFullYear()} PeakX · <a href="/privacy" className="underline-offset-4 hover:underline">Privacy policy</a> · <a href={site.instagram} target="_blank" rel="noopener" className="underline-offset-4 hover:underline">@fitwithbhavika</a></p>
+          <p className="max-w-[70ch] text-xs">Coaching is not medical advice. Results vary between individuals and depend on following the plan. This site is not part of the Facebook or Instagram websites or Meta Platforms, Inc.</p>
+        </div>
+      </footer>
+      <MobileCta label={CTA} />
+    </>
+  );
+}

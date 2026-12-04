@@ -21,6 +21,15 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
 };
 
+/* Meta ads landing page (/start). Bhavika's video: vertical 9:16, H.264 MP4, ideally under 8 MB,
+   plus a poster image (first frame) of the same size. Put both in /public/media/bhavika/.
+   Until they're added, the page plays the site's hero film instead. */
+export const landing = {
+  video: { src: "/media/hero-m.mp4", poster: "/media/hero-poster-m.webp" },
+  // video: { src: "/media/bhavika/intro.mp4", poster: "/media/bhavika/intro-poster.webp" },
+  proof: ["500+ women coached", "Featured in Times Square, New York", "ISSA certified coach"],
+};
+
 export const faqs: { q: string; a: string }[] = [
   { q: "How much does coaching cost?", a: "It depends on the length of your program: 12, 24 or 48 weeks. Longer programs cost less per month. Bhavika walks you through the options on your discovery call, and part-payment is available." },
   { q: "Will I really keep eating rice and sweets?", a: "Yes. Your diet plan is built from the food you already eat. You learn portions and balance, not a list of banned foods." },
