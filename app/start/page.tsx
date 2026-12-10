@@ -78,7 +78,6 @@ export default function StartPage() {
                 A workout and diet plan built around your routine, by a coach who has helped 500+ women. No crash diets, no hours in the gym.
               </p>
               <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
-              <p className="mt-3 text-sm text-white/70">3-minute application · 30-minute discovery call · free guide and 1 month of the PeakX Dashboard included</p>
               <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">
                 {landing.proof.map((p) => (
                   <li key={p} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
