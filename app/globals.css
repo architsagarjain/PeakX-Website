@@ -44,6 +44,9 @@
 .t-mega { font-size: clamp(2.6rem, 8.2vw, 7.5rem); }
 .t-h2 { font-size: clamp(2.1rem, 5.4vw, 4.8rem); }
 .t-h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.05; }
+/* Landing pages (/start): the same extended face as the logo, set lighter and tighter for a sleeker look */
+.lp .t-display { font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
+.lp .t-h3, .lp form .t-display, .lp [tabindex] > .t-display { font-weight: 600; letter-spacing: -0.015em; }
 .t-outline { color: transparent !important; -webkit-text-stroke: 1.5px var(--stroke, rgb(246 248 244 / .85)); }
 
 /* The slash from the logo, used as the one recurring graphic device */

@@ -46,7 +46,7 @@ export default function Manifesto() {
           {[
             ["114K", "follow her on Instagram"],
             ["Weekly", "check-ins and form reviews"],
-            ["2–3 days", "until your plan arrives"],
+            ["2–3 days", "from joining to your plan"],
           ].map(([k, v]) => (
             <div key={k} className="min-w-0">
               <dt className="t-display whitespace-nowrap text-[clamp(1.05rem,4.2vw,2.4rem)] text-white">{k}</dt>

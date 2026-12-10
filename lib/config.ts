@@ -15,8 +15,6 @@ export const site = {
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "zgymmu66zb",
   // Where qualified applicants book their discovery call (Calendly, Cal.com…).
   bookingUrl: "https://topmate.io/fitwithbhavika/1601092",
-  // Free guide for people who aren't ready yet.
-  leadMagnetUrl: process.env.NEXT_PUBLIC_LEAD_MAGNET_URL ?? "https://www.instagram.com/fitwithbhavika/",
   // WhatsApp Business number, digits only with country code, e.g. "919876543210". Empty hides every
   // WhatsApp button (the /start page's "Questions? WhatsApp us" link and the form's fallback link).
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
@@ -35,7 +33,7 @@ export const landing = {
 };
 
 export const faqs: { q: string; a: string }[] = [
-  { q: "How much does coaching cost?", a: "It depends on the length of your program: 12, 24 or 48 weeks. Longer programs cost less per month. Bhavika walks you through the options on your discovery call, and part-payment is available." },
+  { q: "How much does coaching cost?", a: "It depends on the length of your program: 12, 24 or 48 weeks. Longer programs cost less per month. If coaching is right for you, Bhavika explains the programmes and prices at the end of your discovery call." },
   { q: "Will I really keep eating rice and sweets?", a: "Yes. Your diet plan is built from the food you already eat. You learn portions and balance, not a list of banned foods." },
   { q: "How much weight can I lose in 12 weeks?", a: "Clients who complete every check-in typically lose 5–8 kg of fat in 12 weeks. If your goal is bigger, the 24-week program is the realistic route, and it costs less per month." },
   { q: "Do I need a gym?", a: "No. Plans work at home with a pair of dumbbells, or in a gym. Tell us what you have access to in your application." },

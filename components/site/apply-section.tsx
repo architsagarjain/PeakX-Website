@@ -15,8 +15,7 @@ export default function ApplySection() {
             {[
               "3-minute application, no payment",
               "30-minute discovery call with Bhavika, just ₹99",
-              "Plans in 2–3 days if you join",
-              "Part-payment available",
+              "Programmes explained after the call; plans in 2–3 days if you join",
             ].map((t) => (
               <li key={t} className="flex items-center gap-3 text-white/85"><span className="grid h-7 w-7 place-items-center rounded-full bg-green text-ink"><Check className="h-4 w-4" aria-hidden /></span>{t}</li>
             ))}

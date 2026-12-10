@@ -4,8 +4,8 @@ import { NextResponse } from "next/server";
 // Set WEBHOOK_URL in Vercel → Project → Settings → Environment Variables.
 
 const MAX = 2000;
-const FIELDS = ["goal", "tried", "age", "country", "diet", "access", "invest", "start", "name", "email", "phone",
-  "instagram", "notes", "qualified", "page", "submitted_at", "utm"] as const;
+// The application form's fields, in the order they reach the webhook (and your sheet's columns)
+const FIELDS = ["submitted_at", "name", "email", "phone", "age", "profession", "weight", "goal", "page", "utm"] as const;
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;

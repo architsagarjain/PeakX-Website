@@ -14,23 +14,22 @@ import { faqs, landing, site } from "@/lib/config";
    Not indexed, so it doesn't compete with the home page in search. */
 
 export const metadata: Metadata = {
-  title: "Get fit without giving up roti | 1-on-1 coaching with Bhavika",
-  description: "A workout and diet plan built around your routine by Bhavika Agarwal, who has coached 500+ women. Apply in 3 minutes and book a 1-on-1 call for ₹99.",
+  title: "Get fit without giving up your favourite food | Coaching with Bhavika",
+  description: "Online fat-loss coaching for women by Bhavika Agarwal, who has coached 500+ women. Apply in 3 minutes and book a 30-minute discovery call for ₹99.",
   alternates: { canonical: "/start" },
-  robots: { index: false, follow: true },
-  openGraph: { url: "/start", title: "Get fit without giving up roti · PeakX" },
+  openGraph: { url: "/start", title: "Get fit without giving up your favourite food · PeakX" },
 };
 
-const CTA = "Book my ₹99 call";
+const CTA = "Book my ₹99 discovery call";
 
 const steps = [
-  { icon: ClipboardList, when: "3 minutes", title: "Apply", body: "Four quick questions about your goal and routine." },
-  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Call with Bhavika", body: "She reads your answers first, then plans it with you 1-on-1. Includes her guide and 1 month of the PeakX Dashboard, free." },
-  { icon: Dumbbell, when: "2–3 days", title: "Your plan arrives", body: "Training and diet written for you, around the food you already eat." },
+  { icon: ClipboardList, when: "3 minutes", title: "Apply", body: "A few details about you and your goal." },
+  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Discovery call", body: "A conversation, not a coaching session: Bhavika learns your goal and routine, and tells you honestly whether coaching is right for you." },
+  { icon: Dumbbell, when: "After the call", title: "Choose your programme", body: "If it's a fit, she explains the coaching programmes. Your custom plans are written only once you join." },
 ];
 
 const reasons = [
-  ["Keep your roti", "Chole bhature, pizza night, Sunday biryani. You learn portions and balance, not a list of banned foods."],
+  ["Keep your favourite food", "Chole bhature, pizza night, Sunday biryani. You learn portions and balance, not a list of banned foods."],
   ["Built around your day", "Home or gym, 30–45 minutes. Plans fit your calendar, your kitchen and your travel."],
   ["A coach every week", "Weekly check-ins and WhatsApp access, so a bad week never turns into a lost month."],
 ] as const;
@@ -45,10 +44,10 @@ const included = [
 ];
 
 const lpFaqs = [
-  { q: "What happens on the ₹99 call?", a: "A 30-minute video call with Bhavika. She reads your application first, then talks through your goal, routine and food, and tells you honestly whether coaching is right for you. If it isn't, you still leave with clear next steps." },
+  { q: "What happens on the ₹99 call?", a: "It's a 30-minute discovery call, not a coaching session. Bhavika reads your application first, then asks about your goal, routine, food and what has held you back, and tells you honestly whether coaching is right for you. If it is, she explains the programmes and prices at the end. Your custom training and diet plans are written only after you join." },
   faqs[0],
   { q: "Why is the call ₹99 and not free?", a: "It keeps the calendar for women who are serious about starting, so Bhavika can give every call her full attention. And you get more than the call: Bhavika's fat-loss guide and one month of the PeakX Dashboard are yours free, whether or not you join coaching." },
-  { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and after pregnancy, and builds the plan around it. Mention it in your application. She may ask you to check with your doctor first." },
+  { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and after pregnancy, and builds your plan around it once you join. Mention it in your application. She may ask you to check with your doctor first." },
   faqs[1],
   faqs[3],
   faqs[5],
@@ -56,7 +55,7 @@ const lpFaqs = [
 
 export default function StartPage() {
   return (
-    <>
+    <div className="lp">
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8">
           <Logo className="h-7 sm:h-8" />
@@ -74,12 +73,12 @@ export default function StartPage() {
             </div>
             <div className="relative z-10 -mt-20 px-4 pb-12 sm:px-8 lg:order-1 lg:mt-0 lg:px-0 lg:pb-0">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-green sm:text-sm">1-on-1 coaching with Bhavika Agarwal</p>
-              <h1 id="lp-title" className="t-display mt-3 max-w-[12ch] text-[clamp(2.1rem,6vw,5rem)] sm:mt-4">Get fit without giving up roti.</h1>
+              <h1 id="lp-title" className="t-display mt-3 max-w-[12ch] text-[clamp(2.1rem,6vw,5rem)] sm:mt-4">Get fit without giving up your favourite food.</h1>
               <p className="mt-4 max-w-[44ch] text-white/75 sm:mt-5 sm:text-lg">
                 A workout and diet plan built around your routine, by a coach who has helped 500+ women. No crash diets, no hours in the gym.
               </p>
               <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
-              <p className="mt-3 text-sm text-white/55">3-minute application · 30-minute call · free guide and 1 month of the PeakX Dashboard included</p>
+              <p className="mt-3 text-sm text-white/70">3-minute application · 30-minute discovery call · free guide and 1 month of the PeakX Dashboard included</p>
               <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">
                 {landing.proof.map((p) => (
                   <li key={p} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
@@ -116,7 +115,7 @@ export default function StartPage() {
           <div className="mx-auto grid max-w-[1320px] gap-x-20 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_520px] lg:grid-rows-[auto_1fr]">
             <div className="lg:pt-6">
               <h2 id="apply-title" className="t-display t-h2 max-w-[12ch]">Tell Bhavika about you.</h2>
-              <p className="mt-5 max-w-[46ch] text-lg text-white/65">Four short steps. Then pick a time for your 30-minute 1-on-1 call for ₹99.</p>
+              <p className="mt-5 max-w-[46ch] text-lg text-white/65">Two short steps. Then pick a time for your 30-minute discovery call with Bhavika for ₹99.</p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
@@ -125,11 +124,11 @@ export default function StartPage() {
               <div className="rounded-[22px] border border-green/40 bg-green/[0.06] p-6">
                 <p className="font-bold">Your ₹99 call includes</p>
                 <ul className="mt-3 grid gap-2">
-                  {["30 minutes 1-on-1 with Bhavika", ...landing.callIncludes].map((t) => (
+                  {["A 30-minute 1-on-1 discovery call with Bhavika", ...landing.callIncludes].map((t) => (
                     <li key={t} className="flex items-start gap-3"><Gift className="mt-0.5 h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>
                   ))}
                 </ul>
-                <p className="mt-3 text-sm text-white/55">Yours whether or not you join coaching.</p>
+                <p className="mt-3 text-sm text-white/70">Yours whether or not you join coaching.</p>
               </div>
               <ul className="mt-8 grid gap-3">
                 {[
@@ -177,7 +176,7 @@ export default function StartPage() {
 
         <section aria-labelledby="inc-title" className="bg-black py-20 sm:py-28">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-            <h2 id="inc-title" className="t-display t-h2 max-w-[14ch]">What coaching includes</h2>
+            <h2 id="inc-title" className="t-display t-h2 max-w-[14ch]">What coaching includes, if you join</h2>
             <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {included.map(({ icon: Icon, title, body }) => (
                 <li key={title} className="grid grid-cols-[44px_1fr] items-start gap-4 rounded-[20px] border border-white/12 p-5">
@@ -203,13 +202,13 @@ export default function StartPage() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-black pb-28 pt-10 text-sm text-white/50 md:pb-10">
+      <footer className="border-t border-white/10 bg-black pb-28 pt-10 text-sm text-white/65 md:pb-10">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
           <p>© {new Date().getFullYear()} PeakX · <a href="/privacy" className="underline-offset-4 hover:underline">Privacy policy</a> · <a href={site.instagram} target="_blank" rel="noopener" className="underline-offset-4 hover:underline">@fitwithbhavika</a></p>
           <p className="max-w-[70ch] text-xs">Coaching is not medical advice. Results vary between individuals and depend on following the plan. This site is not part of the Facebook or Instagram websites or Meta Platforms, Inc.</p>
         </div>
       </footer>
       <MobileCta label={CTA} />
-    </>
+    </div>
   );
 }

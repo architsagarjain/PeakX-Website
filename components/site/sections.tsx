@@ -118,7 +118,7 @@ export function Guarantee() {
       <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
         <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Do the work. Miss your target, and she keeps coaching you, free.</h2>
         <div>
-          <p className="text-lg font-medium">On your call you agree a realistic 12-week target together. Follow the plan and miss it, and coaching continues at no cost until you get there.</p>
+          <p className="text-lg font-medium">When you join, you and Bhavika agree a realistic 12-week target. Follow the plan and miss it, and coaching continues at no cost until you get there.</p>
           <ul className="mt-6 grid gap-3">
             {["Complete every weekly check-in", "Follow your training and diet plan", "Send your form-review videos"].map((t) => (
               <li key={t} className="flex items-center gap-3 font-semibold"><ShieldCheck className="h-5 w-5" aria-hidden />{t}</li>

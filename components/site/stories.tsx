@@ -16,7 +16,7 @@ function Card({ s }: { s: Story }) {
         <div aria-hidden className="absolute -right-6 -top-10 h-[130%] w-px -rotate-[38deg] bg-green/30" />
         <Icon className="h-9 w-9 text-green" aria-hidden />
         <p className="t-display mt-4 text-lg">{label}</p>
-        <p className="mt-1 text-sm text-white/50">Slot ready for a client story</p>
+        <p className="mt-1 text-sm text-white/70">Slot ready for a client story</p>
       </li>
     );
   }
@@ -84,7 +84,7 @@ export default function Stories() {
         <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
           {stories.map((s, i) => <Card key={i} s={s} />)}
         </ul>
-        <p className="mt-6 text-sm text-white/45">Results vary between people and depend on following the plan and completing check-ins.</p>
+        <p className="mt-6 text-sm text-white/65">Results vary between people and depend on following the plan and completing check-ins.</p>
       </div>
     </section>
   );

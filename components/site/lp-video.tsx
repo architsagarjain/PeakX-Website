@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Play, Volume2, VolumeX } from "lucide-react";
 import { track } from "@/lib/track";
@@ -8,18 +9,24 @@ import { cn } from "@/lib/utils";
 /**
  * Bhavika's talking-head video for the ads landing page. Plays muted on loop like a Reel; the first
  * tap on "Sound on" restarts it from the beginning with sound. With reduced motion it waits for a tap.
+ * Speed: the poster is a priority image (the page's largest paint); the video only starts downloading
+ * after the page has loaded, and fades in once it is actually playing.
  */
 export default function LpVideo({ src, poster, className }: { src: string; poster: string; className?: string }) {
   const vid = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const heard = useRef(false);
 
   useEffect(() => {
     const v = vid.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.pause(); setPaused(true); return; }
-    v.play().catch(() => setPaused(true));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPaused(true); return; }
+    const start = () => { v.preload = "auto"; v.load(); v.play().catch(() => setPaused(true)); };
+    if (document.readyState === "complete") { const t = window.setTimeout(start, 300); return () => window.clearTimeout(t); }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, []);
 
   const sound = () => {
@@ -36,21 +43,25 @@ export default function LpVideo({ src, poster, className }: { src: string; poste
   };
 
   const play = () => {
-    vid.current?.play().then(() => setPaused(false)).catch(() => undefined);
+    const v = vid.current;
+    if (!v) return;
+    if (v.preload === "none") { v.preload = "auto"; v.load(); }
+    v.play().then(() => setPaused(false)).catch(() => undefined);
   };
 
   return (
     <div className={cn("relative overflow-hidden bg-carbon", className)}>
+      <Image src={poster} alt="" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_20%]" />
       <video
         ref={vid}
-        poster={poster}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         onPause={() => setPaused(true)}
         onPlay={() => setPaused(false)}
-        className="absolute inset-0 h-full w-full object-cover object-[50%_20%]"
+        onPlaying={() => setPlaying(true)}
+        className={cn("absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-opacity duration-500", playing ? "opacity-100" : "opacity-0")}
         aria-label="Bhavika Agarwal explains how PeakX coaching works"
       >
         <source src={src} type="video/mp4" />
