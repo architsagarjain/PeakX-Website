@@ -36,27 +36,19 @@ export const landing = {
   // Trust pills under the hero button. Add an href (certificate, press link, Instagram highlight) to
   // make one a link to its evidence.
   proof: [
-    { label: "500+ women coached", href: "" },
-    { label: "ISSA certified coach", href: "" },
+    { label: "500+ Women Coached", href: "" },
     { label: "Featured in Times Square, New York", href: "" },
+    { label: "ISSA-Certified Coach", href: "" },
   ],
   // The guide's name is a placeholder until Bhavika confirms its title.
   guideName: "Bhavika's fat-loss guide",
-  // Offer box headline: "Worth {offerWorth}. Yours for ₹99." Only state a value you can stand behind.
-  offerWorth: "₹10,000",
-  // The offer box itemises what the ₹99 includes. Add each item's value (e.g. "₹2,000") to break down the
-  // ₹10,000; empty values are simply not shown.
+  // "Your ₹99 Discovery Call Includes" on /start, beside the form
   offerItems: [
-    { tag: "₹99", label: "30-minute discovery call with Bhavika", value: "" },
-    { tag: "FREE", label: "Bhavika's fat-loss guide", value: "" },
-    { tag: "FREE", label: "1 month of the PeakX Dashboard", value: "" },
+    { tag: "₹99", title: "A 30-Minute Call with Bhavika", body: "Discuss your fitness goals, daily routine and challenges in a one-on-one conversation." },
+    { tag: "FREE", title: "Bhavika's Fat-Loss Guide, Free", body: "Get practical guidance to help you understand your fitness journey." },
+    { tag: "FREE", title: "One Month of PeakX Dashboard, Free", body: "Get access to the PeakX Dashboard for one month." },
   ],
-  // Readable results shown above the form, transcribed from the client stories in lib/stories.ts
-  results: [
-    { name: "Akshara", who: "a dentist in the Gulf", outcome: "5 kg of fat in 90 days" },
-    { name: "Chaya", who: "already training, with no progress before", outcome: "5 inches off her waist in 3 months" },
-  ],
-  conditions: ["PCOS", "Thyroid", "Postpartum"],
+  conditions: ["PCOS", "Thyroid", "Postpartum Fitness"],
 };
 
 /* Guarantee terms shown under the conditions. Each line appears only once it's filled in, so add the

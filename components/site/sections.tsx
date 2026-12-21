@@ -111,18 +111,25 @@ export function Steps() {
   );
 }
 
-export function Guarantee({ cta = "Start my application" }: { cta?: string }) {
+const G_DEFAULT = {
+  title: "Miss your target? Bhavika keeps coaching you at no cost.",
+  body: ["When you join, you agree on a realistic 12-week target together. If you follow the plan and still fall short, she coaches you for free until you get there."],
+  lead: "To qualify, you:",
+  conditions: ["Complete every weekly check-in", "Follow the agreed training and diet plan", "Submit the required form-review videos"],
+};
+
+export function Guarantee({ cta = "Start my application", copy = G_DEFAULT }: { cta?: string; copy?: typeof G_DEFAULT }) {
   return (
     <section aria-labelledby="g-title" className="relative overflow-hidden bg-green py-24 text-ink sm:py-36">
       {/* The logo's slash: desktop only, faint and behind the copy (on phones it ran through the text) */}
       <div aria-hidden className="absolute -right-44 -top-20 hidden h-[160%] w-[3px] -rotate-[38deg] bg-ink/15 lg:block" />
       <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
-        <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Miss your target? Bhavika keeps coaching you at no cost.</h2>
+        <h2 id="g-title" className={copy.title.length > 60 ? "t-display max-w-[20ch] text-[clamp(2rem,5vw,3.75rem)] leading-[1.02]" : "t-display t-h2 max-w-[13ch]"}>{copy.title}</h2>
         <div>
-          <p className="text-lg font-medium">When you join, you agree on a realistic 12-week target together. If you follow the plan and still fall short, she coaches you for free until you get there.</p>
-          <p className="mt-6 font-bold">To qualify, you:</p>
+          {copy.body.map((t) => <p key={t} className="mb-3 text-lg font-medium">{t}</p>)}
+          <p className="mt-6 font-bold">{copy.lead}</p>
           <ul className="mt-3 grid gap-3">
-            {["Complete every weekly check-in", "Follow the agreed training and diet plan", "Submit the required form-review videos"].map((t) => (
+            {copy.conditions.map((t) => (
               <li key={t} className="flex items-center gap-3 font-semibold"><ShieldCheck className="h-5 w-5" aria-hidden />{t}</li>
             ))}
           </ul>
@@ -150,7 +157,7 @@ export function Faq({ items = faqs, title = "Questions, answered." }: { items?: 
                 {f.q}
                 <Plus className="h-5 w-5 shrink-0 text-green transition-transform group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="max-w-[60ch] pb-6 text-white/65">{f.a}</p>
+              <div className="grid max-w-[60ch] gap-3 pb-6 text-white/65">{f.a.split("\n\n").map((para) => <p key={para}>{para}</p>)}</div>
             </details>
           ))}
         </div>

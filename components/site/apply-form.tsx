@@ -14,16 +14,16 @@ type Field =
 
 const STEPS: { title: string; fields: Field[] }[] = [
   {
-    title: "About you",
+    title: "About You",
     fields: [
-      { kind: "radio", name: "goal", label: "Your main goal", options: [["lose_5_10", "Lose 5–10 kg of fat"], ["lose_10_plus", "Lose more than 10 kg"], ["tone_strength", "Get stronger and more toned"], ["habits", "Build habits I can keep"]] },
-      { kind: "select", name: "age", label: "Age", options: ["Under 25", "25–29", "30–34", "35–39", "40–44", "45 or older"] },
-      { kind: "text", name: "weight", label: "Current weight (kg)", numeric: "decimal", placeholder: "e.g. 68", optional: true, hint: "Helps Bhavika prepare for your call." },
-      { kind: "text", name: "profession", label: "Profession", auto: "organization-title", placeholder: "e.g. Software engineer, teacher, doctor", optional: true, hint: "Helps Bhavika understand your day." },
+      { kind: "radio", name: "goal", label: "What's your main fitness goal?", options: [["lose_5_10", "Lose 5–10 kg"], ["lose_10_plus", "Lose more than 10 kg"], ["tone_strength", "Get stronger and more toned"], ["habits", "Build healthy habits that last"]] },
+      { kind: "text", name: "age", label: "What's your age?", numeric: "numeric", placeholder: "Enter your age (e.g. 32)" },
+      { kind: "text", name: "weight", label: "What's your current weight?", numeric: "decimal", placeholder: "Enter your weight in kg (e.g. 68)", optional: true },
+      { kind: "text", name: "profession", label: "What do you do?", auto: "organization-title", placeholder: "e.g. Software Engineer, Teacher, Doctor", optional: true },
     ],
   },
   {
-    title: "Where should Bhavika reach you?",
+    title: "Your Contact Details",
     fields: [
       { kind: "text", name: "name", label: "Full name", auto: "name" },
       { kind: "text", name: "email", label: "Email", type: "email", auto: "email" },
@@ -33,7 +33,7 @@ const STEPS: { title: string; fields: Field[] }[] = [
 ];
 
 const ERR: Record<string, string> = {
-  goal: "Choose the goal closest to yours.", age: "Please choose your age range.", weight: "Please enter your weight in kg, e.g. 68, or leave it blank.",
+  goal: "Choose the goal closest to yours.", age: "Please enter your age in years, e.g. 32.", weight: "Please enter your weight in kg, e.g. 68, or leave it blank.",
   profession: "Please tell us what you do for work.", name: "Please enter your name.", email: "Please check your email, e.g. name@example.com.",
   phone: "Please enter your phone number with the country code, e.g. +91 98765 43210.",
 };
@@ -49,6 +49,7 @@ function bad(name: string, v = "") {
   if (name === "phone") return !/^\+?[0-9\s\-()]{8,20}$/.test(s);
   if (name === "weight") return !/^\d{2,3}([.,]\d)?$/.test(s) || parseFloat(s.replace(",", ".")) < 30 || parseFloat(s.replace(",", ".")) > 250;
   if (name === "profession") return s.length < 2;
+  if (name === "age") return !/^\d{2}$/.test(s) || +s < 16 || +s > 80;
   return false;
 }
 
@@ -157,10 +158,10 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
           <div aria-hidden className="mt-5 flex gap-1.5">
             {STEPS.map((_, i) => <i key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-green" : "bg-ink/10")} />)}
           </div>
-          <p aria-live="polite" className="mt-2 text-sm text-ink/70">Step {step + 1} of {STEPS.length}</p>
+          <p aria-live="polite" className="mt-2 text-sm font-semibold text-ink/70">Step {step + 1} of {STEPS.length}: {STEPS[step].title}</p>
 
           <fieldset key={step} className="rise mt-5 min-w-0">
-            <legend className="t-display mb-5 text-2xl leading-tight">{STEPS[step].title}</legend>
+            <legend className="sr-only">{STEPS[step].title}</legend>
             {STEPS[step].fields.map((f) => {
               const err = errors[f.name];
               const fid = `${id}-${f.name}`;
@@ -232,7 +233,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
               {site.whatsapp ? <> or <a className="underline" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Bhavika, I'd like to apply for coaching.")}`}>message us on WhatsApp</a></> : null}.
             </p>
           )}
-          <p className="mt-4 text-[0.8125rem] text-ink/70">Your details are shared only with Bhavika and her team to arrange your call and respond to your coaching enquiry. <a href="/privacy" className="underline">Privacy policy</a></p>
+          <p className="mt-4 text-[0.8125rem] text-ink/70">Your information will only be shared with Bhavika and her team to contact you about coaching. <a href="/privacy" className="underline">Read our Privacy Policy.</a></p>
         </form>
       )}
     </div>

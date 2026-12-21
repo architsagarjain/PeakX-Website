@@ -78,7 +78,12 @@ function Card({ s }: { s: Story }) {
   );
 }
 
-export default function Stories({ compact = false }: { compact?: boolean }) {
+export default function Stories({
+  compact = false,
+  title = "Women who did the work.",
+  intro = "Progress and messages from Bhavika's clients, as shared on her Instagram.",
+  note = "Results vary between people and depend on following the plan and completing check-ins.",
+}: { compact?: boolean; title?: string; intro?: string; note?: string }) {
   const rail = useRef<HTMLUListElement>(null);
   // Hidden until there's at least one real story: empty "slot ready" cards look unfinished.
   // Placeholders still mark where stories go in lib/stories.ts.
@@ -90,8 +95,8 @@ export default function Stories({ compact = false }: { compact?: boolean }) {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
           <div>
-            <h2 id="stories-title" className="t-display t-h2 max-w-[13ch]">Women who did the work.</h2>
-            <p className="mt-5 text-lg text-white/70">Progress and messages from Bhavika's clients, as shared on her Instagram.</p>
+            <h2 id="stories-title" className="t-display t-h2 max-w-[13ch]">{title}</h2>
+            <p className="mt-5 text-lg text-white/70">{intro}</p>
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => step(-1)} aria-label="Previous stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronLeft className="h-5 w-5" /></button>
@@ -101,7 +106,7 @@ export default function Stories({ compact = false }: { compact?: boolean }) {
         <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
           {real.map((s, i) => <Card key={i} s={s} />)}
         </ul>
-        <p className="mt-4 text-sm text-white/65">Results vary between people and depend on following the plan and completing check-ins.</p>
+        <p className="mt-4 text-sm text-white/65">{note}</p>
       </div>
     </section>
   );
