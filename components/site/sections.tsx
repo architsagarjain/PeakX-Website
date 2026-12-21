@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Plus, ShieldCheck, X as XIcon } from "lucide-react";
-import { faqs, site } from "@/lib/config";
+import { faqs, guarantee, site } from "@/lib/config";
 
 export function Fit() {
   const yes = [
@@ -126,6 +126,11 @@ export function Guarantee({ cta = "Start my application" }: { cta?: string }) {
               <li key={t} className="flex items-center gap-3 font-semibold"><ShieldCheck className="h-5 w-5" aria-hidden />{t}</li>
             ))}
           </ul>
+          {[guarantee.maxExtension, guarantee.howToClaim, guarantee.ifNotMet].some(Boolean) && (
+            <ul className="mt-6 grid gap-1.5 text-[0.9375rem]">
+              {[guarantee.maxExtension, guarantee.howToClaim, guarantee.ifNotMet].filter(Boolean).map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          )}
           <Link href="#apply" className="btn btn-ink mt-8">{cta} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
         </div>
       </div>

@@ -48,6 +48,9 @@ const lpFaqs = [
   { q: "What happens on the ₹99 call?", a: "You talk to Bhavika for 30 minutes about your goal and routine. She tells you honestly whether coaching will work for you and, if it will, explains the programmes. Your plans come later, once you join." },
   faqs[0],
   { q: "Why is the call ₹99 and not free?", a: "The fee keeps Bhavika's calendar for women who are ready to start, so each call gets her full attention. You also get her fat-loss guide and a month of the PeakX Dashboard free, whether or not you join coaching." },
+  faqs[1],
+  faqs[3],
+  faqs[5],
   { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and new mothers, and builds your plan around it once you join. Tell her about it on your call. She may ask you to check with your doctor first." },
 ];
 
@@ -79,13 +82,15 @@ export default function StartPage() {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-green sm:text-sm">1-on-1 coaching with Bhavika Agarwal</p>
               <h1 id="lp-title" className="t-display mt-3 max-w-[12ch] text-[clamp(2.1rem,6vw,5rem)] sm:mt-4">Get fit without giving up your favourite food.</h1>
               <p className="mt-4 max-w-[44ch] text-white/75 sm:mt-5 sm:text-lg">
-                A workout and diet plan built around your routine, from a coach who has helped 500+ women.
+                Bhavika builds your workout and diet plan around your routine, without banning your favourite meals. She has coached 500+ women.
               </p>
               <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
-              <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">
-                {landing.proof.map((p) => (
-                  <li key={p} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
-                    <Check className="h-4 w-4 text-green" aria-hidden />{p}
+              <p className="mt-3 text-sm text-white/70">30-minute call with Bhavika · 3-minute application · No plan or obligation on the call</p>
+              <ul aria-label="Why women trust Bhavika" className="mt-6 flex flex-wrap gap-2">
+                {landing.proof.map(({ label, href }) => (
+                  <li key={label} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
+                    <Check className="h-4 w-4 text-green" aria-hidden />
+                    {href ? <a href={href} target="_blank" rel="noopener" className="underline underline-offset-4">{label}</a> : label}
                   </li>
                 ))}
               </ul>
@@ -115,16 +120,20 @@ export default function StartPage() {
         {/* The offer: what ₹99 gets you, with a button straight into the form */}
         <section aria-labelledby="offer-title" className="bg-black pt-12 sm:pt-16">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-            <div className="max-w-[640px] rounded-[28px] border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-6 sm:p-8">
-              <h2 id="offer-title" className="t-display text-[clamp(1.6rem,5.4vw,2.2rem)]">Worth {landing.offerWorth}. Yours for ₹99.</h2>
-              <ul className="mt-5 grid gap-3">
-                {[landing.guideName, "1 month of the PeakX Dashboard"].map((t) => (
-                  <li key={t} className="flex items-center gap-4 text-lg">
-                    <span className="shrink-0 rounded-full bg-green/15 px-3 py-1 text-xs font-bold tracking-[0.12em] text-green">FREE</span>{t}
-                  </li>
-                ))}
-              </ul>
-              <Link href="#apply" className="btn btn-green mt-6 w-full">Book your call for ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+            <div className="grid gap-6 rounded-[28px] border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-12 lg:p-10">
+              <h2 id="offer-title" className="t-display text-[clamp(1.6rem,5.4vw,2.6rem)]">Worth {landing.offerWorth}. Yours for ₹99.</h2>
+              <div>
+                <ul className="grid gap-3">
+                  {landing.offerItems.map(({ label, tag, value }) => (
+                    <li key={label} className="flex items-center gap-4 text-lg">
+                      <span className="w-[4.5rem] shrink-0 rounded-full bg-green/15 py-1 text-center text-xs font-bold tracking-[0.12em] text-green">{tag}</span>
+                      <span className="flex-1">{label}</span>
+                      {value && <span className="text-white/70">{value}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="#apply" className="btn btn-green mt-6 w-full">Book your call for ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+              </div>
             </div>
           </div>
         </section>
@@ -136,12 +145,33 @@ export default function StartPage() {
             <div className="lg:pt-6">
               <h2 id="apply-title" className="t-display t-h2 max-w-[12ch]">Tell Bhavika about you.</h2>
               <p className="mt-5 max-w-[46ch] text-lg text-white/65">Two short steps, then pick a time for your call.</p>
+              <p className="mt-6 max-w-[52ch] rounded-2xl border border-white/15 p-4 text-[0.9375rem] text-white/80">
+                PeakX is a paid 1-on-1 coaching programme, not a free plan. Your ₹99 covers the 30-minute discovery call only; programme options and prices are explained on the call, with no obligation to join.
+              </p>
+              <ul aria-label="Client results" className="mt-6 grid gap-3 sm:grid-cols-2">
+                {landing.results.map((r) => (
+                  <li key={r.name} className="rounded-2xl bg-carbon-2 p-4">
+                    <p className="t-display text-xl text-green">{r.outcome}</p>
+                    <p className="mt-1 text-sm text-white/80"><span className="font-bold text-white">{r.name}</span>, {r.who}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-white/65">Results vary between people and depend on following the plan.</p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
               <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white/70">Bhavika also coaches women with</p>
+              <ul className="grid gap-3">
+                {[
+                  "Bhavika takes every call herself and reads your answers first.",
+                  "Meal plans built from Indian home food: veg, Jain, egg or non-veg.",
+                  "Follow the plan and still miss your 12-week target? Coaching continues at no cost.",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-green text-ink"><Check className="h-3.5 w-3.5" aria-hidden /></span>{t}</li>
+                ))}
+              </ul>
+              <p className="mt-8 text-sm font-semibold text-white/70">Bhavika also coaches women with</p>
               <ul aria-label="Conditions Bhavika coaches" className="mt-2 flex flex-wrap gap-2">
                 {landing.conditions.map((c) => (
                   <li key={c} className="rounded-full bg-green px-4 py-1.5 text-sm font-bold text-ink">{c}</li>
@@ -185,7 +215,7 @@ export default function StartPage() {
           </div>
         </section>
 
-        <Stories />
+        <Stories compact />
         <div data-cta-zone><Guarantee /></div>
         <Faq items={lpFaqs} title="Before you book." />
 
@@ -200,7 +230,7 @@ export default function StartPage() {
 
       <footer className="border-t border-white/10 bg-black pb-28 pt-10 text-sm text-white/65 md:pb-10">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
-          <p>© {new Date().getFullYear()} PeakX · <a href="/privacy" className="underline-offset-4 hover:underline">Privacy policy</a> · <a href={site.instagram} target="_blank" rel="noopener" className="underline-offset-4 hover:underline">@fitwithbhavika</a></p>
+          <p>© {new Date().getFullYear()} PeakX, Bengaluru, India · <a href={`mailto:${site.email}`} className="underline-offset-4 hover:underline">{site.email}</a> · <a href="/privacy" className="underline-offset-4 hover:underline">Privacy policy</a> · <a href={site.instagram} target="_blank" rel="noopener" className="underline-offset-4 hover:underline">@fitwithbhavika</a></p>
           <p className="max-w-[70ch] text-xs">Coaching is not medical advice. Results vary between individuals and depend on following the plan. This site is not part of the Facebook or Instagram websites or Meta Platforms, Inc.</p>
         </div>
       </footer>

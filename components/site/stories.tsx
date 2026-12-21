@@ -11,9 +11,12 @@ function Card({ s }: { s: Story }) {
   if (s.type === "shot") {
     // A story Bhavika already posted (progress photos or a client's message, with its own captions): shown whole
     return (
-      <li className="snap-start overflow-hidden rounded-[22px] bg-carbon">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={s.src} alt={s.alt} width={720} height={1280} loading="lazy" decoding="async" className="aspect-[9/16] h-auto w-full object-cover object-top" />
+      <li className="snap-start">
+        <div className="overflow-hidden rounded-[22px] bg-carbon">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={s.src} alt={s.alt} width={720} height={1280} loading="lazy" decoding="async" className="aspect-[9/16] h-auto w-full object-cover object-top" />
+        </div>
+        <p className="mt-3 font-semibold leading-snug">{s.caption}</p>
       </li>
     );
   }
@@ -75,7 +78,7 @@ function Card({ s }: { s: Story }) {
   );
 }
 
-export default function Stories() {
+export default function Stories({ compact = false }: { compact?: boolean }) {
   const rail = useRef<HTMLUListElement>(null);
   // Hidden until there's at least one real story: empty "slot ready" cards look unfinished.
   // Placeholders still mark where stories go in lib/stories.ts.
@@ -83,7 +86,7 @@ export default function Stories() {
   if (!real.length) return null;
   const step = (d: number) => rail.current?.scrollBy({ left: d * ((rail.current.firstElementChild as HTMLElement)?.offsetWidth + 16), behavior: "smooth" });
   return (
-    <section id="stories" aria-labelledby="stories-title" className="overflow-hidden bg-black py-24 sm:py-36">
+    <section id="stories" aria-labelledby="stories-title" className={`overflow-hidden bg-black ${compact ? "pb-14 pt-6 sm:pb-20 sm:pt-10" : "py-24 sm:py-36"}`}>
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
           <div>
@@ -98,7 +101,7 @@ export default function Stories() {
         <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
           {real.map((s, i) => <Card key={i} s={s} />)}
         </ul>
-        <p className="mt-6 text-sm text-white/65">Results vary between people and depend on following the plan and completing check-ins.</p>
+        <p className="mt-4 text-sm text-white/65">Results vary between people and depend on following the plan and completing check-ins.</p>
       </div>
     </section>
   );

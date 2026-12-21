@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { sendCapiEvent } from "@/lib/meta-capi";
+import { site } from "@/lib/config";
 
 // Receives an application and forwards it to your webhook (Make.com, Zapier, Google Apps Script → Sheet…).
 // Set WEBHOOK_URL in Vercel → Project → Settings → Environment Variables.
@@ -20,6 +22,26 @@ export async function POST(req: Request) {
   const email = String(lead.email ?? "");
   if (!lead.name || !lead.phone || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return NextResponse.json({ ok: false, error: "Name, a valid email and WhatsApp number are required" }, { status: 422 });
+  }
+
+  // Server copy of the browser's Lead event (Conversions API), sent after the response so it never slows the form.
+  // Same event_id as the pixel, so Meta counts one Lead. Does nothing until META_CAPI_TOKEN is set.
+  const eventId = typeof body.event_id === "string" ? body.event_id.slice(0, 80) : "";
+  if (eventId) {
+    const str = (v: unknown) => (typeof v === "string" ? v.slice(0, 500) : undefined);
+    after(() => sendCapiEvent({
+      name: "Lead",
+      eventId,
+      sourceUrl: `${site.url.replace(/^https:\/\/(?!www\.)/, "https://www.")}${str(lead.page) ?? "/"}`,
+      email,
+      phone: String(lead.phone),
+      firstName: String(lead.name).split(" ")[0],
+      fbp: str(body.fbp),
+      fbc: str(body.fbc),
+      ip: req.headers.get("x-forwarded-for")?.split(",")[0].trim(),
+      userAgent: req.headers.get("user-agent") ?? undefined,
+      custom: { content_name: "application" },
+    }));
   }
 
   const hook = process.env.WEBHOOK_URL;

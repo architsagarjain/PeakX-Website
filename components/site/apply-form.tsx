@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { site } from "@/lib/config";
-import { track } from "@/lib/track";
+import { metaCookies, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 type Values = Record<string, string>;
@@ -17,9 +17,9 @@ const STEPS: { title: string; fields: Field[] }[] = [
     title: "About you",
     fields: [
       { kind: "radio", name: "goal", label: "Your main goal", options: [["lose_5_10", "Lose 5–10 kg of fat"], ["lose_10_plus", "Lose more than 10 kg"], ["tone_strength", "Get stronger and more toned"], ["habits", "Build habits I can keep"]] },
-      { kind: "text", name: "age", label: "Age", numeric: "numeric", placeholder: "e.g. 32" },
+      { kind: "select", name: "age", label: "Age", options: ["Under 25", "25–29", "30–34", "35–39", "40–44", "45 or older"] },
       { kind: "text", name: "weight", label: "Current weight (kg)", numeric: "decimal", placeholder: "e.g. 68", optional: true, hint: "Helps Bhavika prepare for your call." },
-      { kind: "text", name: "profession", label: "Profession", auto: "organization-title", placeholder: "e.g. Software engineer, teacher, doctor" },
+      { kind: "text", name: "profession", label: "Profession", auto: "organization-title", placeholder: "e.g. Software engineer, teacher, doctor", optional: true, hint: "Helps Bhavika understand your day." },
     ],
   },
   {
@@ -33,13 +33,13 @@ const STEPS: { title: string; fields: Field[] }[] = [
 ];
 
 const ERR: Record<string, string> = {
-  goal: "Choose the goal closest to yours.", age: "Please enter your age in years, e.g. 32.", weight: "Please enter your weight in kg, e.g. 68, or leave it blank.",
+  goal: "Choose the goal closest to yours.", age: "Please choose your age range.", weight: "Please enter your weight in kg, e.g. 68, or leave it blank.",
   profession: "Please tell us what you do for work.", name: "Please enter your name.", email: "Please check your email, e.g. name@example.com.",
   phone: "Please enter your phone number with the country code, e.g. +91 98765 43210.",
 };
 
 // Fields that may be left empty (still checked when filled in)
-const OPTIONAL = new Set(["weight"]);
+const OPTIONAL = new Set(["weight", "profession"]);
 
 function bad(name: string, v = "") {
   const s = v.trim();
@@ -47,7 +47,6 @@ function bad(name: string, v = "") {
   if (!s) return !OPTIONAL.has(name);
   if (name === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
   if (name === "phone") return !/^\+?[0-9\s\-()]{8,20}$/.test(s);
-  if (name === "age") return !/^\d{2}$/.test(s) || +s < 16 || +s > 80;
   if (name === "weight") return !/^\d{2,3}([.,]\d)?$/.test(s) || parseFloat(s.replace(",", ".")) < 30 || parseFloat(s.replace(",", ".")) > 250;
   if (name === "profession") return s.length < 2;
   return false;
@@ -72,7 +71,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
   useEffect(() => { if (done) resultRef.current?.focus(); }, [done]);
 
   const set = (name: string, v: string) => {
-    if (!started.current) { started.current = true; track("InitiateCheckout", { content_name: "application" }); }
+    if (!started.current) { started.current = true; track("StartApplication", { content_name: "application" }); }
     setValues((o) => ({ ...o, [name]: v }));
     if (errors[name] && !bad(name, v)) setErrors((e) => ({ ...e, [name]: false }));
   };
@@ -120,16 +119,19 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
         window.location.assign(site.bookingUrl);
         return;
       }
+      // The same event ID goes to the pixel and to the server's Conversions API call, so Meta counts one Lead
+      const eventId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
       const r = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, page: window.location.pathname, submitted_at: new Date().toISOString(), utm: utm.current }),
+        body: JSON.stringify({ ...values, page: window.location.pathname, submitted_at: new Date().toISOString(), utm: utm.current, event_id: eventId, ...metaCookies() }),
       });
       if (!r.ok) throw new Error(String(r.status));
-      track("Lead", { content_name: "application" });
+      track("Lead", { content_name: "application" }, eventId);
       setDone(true);
       setStatus("idle");
-      // Give the pixel a moment to send the Lead event before leaving the page
+      // Leaving for Topmate, where the ₹99 is paid. Give the pixel a moment to send before the page changes.
+      track("InitiateCheckout", { value: 99, currency: "INR", content_name: "discovery_call" });
       window.setTimeout(() => window.location.assign(site.bookingUrl), 800);
     } catch {
       sending.current = false;
@@ -218,6 +220,9 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
               </button>
             )}
           </div>
+          {step === 0 && (
+            <p className="mt-3 text-center text-sm text-ink/70">Step 2: your contact details, then you pick a time and pay ₹99 on Topmate.</p>
+          )}
           {step === STEPS.length - 1 && status !== "error" && (
             <p className="mt-3 text-center text-sm text-ink/70">Next: choose a time and pay ₹99 securely on Topmate.</p>
           )}
