@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, Gift, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/site/logo";
 import LpVideo from "@/components/site/lp-video";
@@ -115,6 +115,23 @@ export default function StartPage() {
           </div>
         </section>
 
+        {/* The offer: what ₹99 gets you, with a button straight into the form */}
+        <section aria-labelledby="offer-title" className="bg-black pt-12 sm:pt-16">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+            <div className="max-w-[640px] rounded-[28px] border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-6 sm:p-8">
+              <h2 id="offer-title" className="t-display text-[clamp(1.6rem,5.4vw,2.2rem)]">Worth {landing.offerWorth}. Yours for ₹99.</h2>
+              <ul className="mt-5 grid gap-3">
+                {[landing.guideName, "1 month of the PeakX Dashboard"].map((t) => (
+                  <li key={t} className="flex items-center gap-4 text-lg">
+                    <span className="shrink-0 rounded-full bg-green/15 px-3 py-1 text-xs font-bold tracking-[0.12em] text-green">FREE</span>{t}
+                  </li>
+                ))}
+              </ul>
+              <Link href="#apply" className="btn btn-green mt-6 w-full">Book your call for ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+            </div>
+          </div>
+        </section>
+
         {/* The application, with the reasons to trust it beside it */}
         <section id="apply" aria-labelledby="apply-title" className="scroll-mt-4 bg-black py-16 sm:py-24">
           {/* Phones: heading, form, then the extras. Desktop: heading and extras left, form right. */}
@@ -127,16 +144,7 @@ export default function StartPage() {
               <ApplyForm id="start-apply" heading={CTA.replace("my ", "your ")} />
             </div>
             <div>
-              <div className="rounded-[22px] border border-green/40 bg-green/[0.06] p-6">
-                <p className="font-bold">Your ₹99 call includes</p>
-                <ul className="mt-3 grid gap-2">
-                  {["A 30-minute 1-on-1 discovery call with Bhavika", `${landing.guideName}, free`, "1 month of the PeakX Dashboard, free"].map((t) => (
-                    <li key={t} className="flex items-start gap-3"><Gift className="mt-0.5 h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-sm text-white/70">Yours whether or not you join coaching.</p>
-              </div>
-              <ul className="mt-8 grid gap-3">
+              <ul className="grid gap-3">
                 {[
                   "Bhavika takes every call herself and reads your answers first",
                   "Plans built from Indian home food: veg, Jain, egg or non-veg",

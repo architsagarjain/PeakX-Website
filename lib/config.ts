@@ -36,6 +36,8 @@ export const landing = {
   proof: ["500+ women coached", "ISSA certified coach", "Featured in Times Square, New York"],
   // The guide's name is a placeholder until Bhavika confirms its title.
   guideName: "Bhavika's fat-loss guide",
+  // Offer box headline: "Worth {offerWorth}. Yours for ₹99." Only state a value you can stand behind.
+  offerWorth: "₹10,000",
   conditions: ["PCOS", "Thyroid", "Postpartum"],
 };
 

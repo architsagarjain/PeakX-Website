@@ -114,7 +114,8 @@ export function Steps() {
 export function Guarantee({ cta = "Start my application" }: { cta?: string }) {
   return (
     <section aria-labelledby="g-title" className="relative overflow-hidden bg-green py-24 text-ink sm:py-36">
-      <div aria-hidden className="absolute -right-20 -top-20 h-[160%] w-[3px] -rotate-[38deg] bg-ink/80" />
+      {/* The logo's slash: desktop only, faint and behind the copy (on phones it ran through the text) */}
+      <div aria-hidden className="absolute -right-44 -top-20 hidden h-[160%] w-[3px] -rotate-[38deg] bg-ink/15 lg:block" />
       <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
         <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Do the work. Miss your target, and she keeps coaching you, free.</h2>
         <div>
