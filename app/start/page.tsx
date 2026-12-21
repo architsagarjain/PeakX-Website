@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, CalendarCheck, Check, ClipboardList, Dumbbell, He
 import Image from "next/image";
 import Logo from "@/components/site/logo";
 import LpVideo from "@/components/site/lp-video";
+import IntroVideo from "@/components/site/intro-video";
 import ApplyForm from "@/components/site/apply-form";
 import Stories from "@/components/site/stories";
 import MobileCta from "@/components/site/mobile-cta";
@@ -70,6 +71,16 @@ function MobileStart() {
           <div className="mt-5"><ApplyForm id="start-apply-m" heading={CTA} /></div>
         </div>
       </section>
+
+      {/* The 5-minute landscape video, after the form so it never delays booking. Shown once it's set in lib/config.ts */}
+      {landing.introVideo.src && (
+        <section aria-labelledby="m-video" className="bg-black px-4 pb-8 sm:px-8">
+          <div className="mx-auto max-w-[560px]">
+            <h2 id="m-video" className="t-display mb-3 text-[1.35rem] leading-tight">{landing.introVideo.title}</h2>
+            <IntroVideo src={landing.introVideo.src} poster={landing.introVideo.poster} title={landing.introVideo.title} length={landing.introVideo.length} />
+          </div>
+        </section>
+      )}
 
       {/* 2. Trust indicators */}
       <section aria-label="Why PeakX" className="border-y border-white/10 bg-carbon px-4 py-5 sm:px-8">
