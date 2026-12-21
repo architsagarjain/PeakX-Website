@@ -111,20 +111,21 @@ export function Steps() {
   );
 }
 
-export function Guarantee() {
+export function Guarantee({ cta = "Start my application" }: { cta?: string }) {
   return (
     <section aria-labelledby="g-title" className="relative overflow-hidden bg-green py-24 text-ink sm:py-36">
       <div aria-hidden className="absolute -right-20 -top-20 h-[160%] w-[3px] -rotate-[38deg] bg-ink/80" />
       <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
         <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Do the work. Miss your target, and she keeps coaching you, free.</h2>
         <div>
-          <p className="text-lg font-medium">When you join, you and Bhavika agree a realistic 12-week target. Follow the plan and miss it, and coaching continues at no cost until you get there.</p>
-          <ul className="mt-6 grid gap-3">
-            {["Complete every weekly check-in", "Follow your training and diet plan", "Send your form-review videos"].map((t) => (
+          <p className="text-lg font-medium">When you join, you and Bhavika agree on a realistic 12-week target. If you follow your agreed plan and complete the required check-ins but don't reach that target, coaching continues at no additional cost until you do.</p>
+          <p className="mt-6 font-bold">To qualify, you:</p>
+          <ul className="mt-3 grid gap-3">
+            {["Complete every weekly check-in", "Follow the agreed training and diet plan", "Submit the required form-review videos"].map((t) => (
               <li key={t} className="flex items-center gap-3 font-semibold"><ShieldCheck className="h-5 w-5" aria-hidden />{t}</li>
             ))}
           </ul>
-          <Link href="#apply" className="btn btn-ink mt-8">Start my application <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+          <Link href="#apply" className="btn btn-ink mt-8">{cta} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
         </div>
       </div>
     </section>

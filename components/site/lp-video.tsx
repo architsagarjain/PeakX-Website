@@ -51,7 +51,7 @@ export default function LpVideo({ src, poster, className }: { src: string; poste
 
   return (
     <div className={cn("relative overflow-hidden bg-carbon", className)}>
-      <Image src={poster} alt="" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_20%]" />
+      {poster && <Image src={poster} alt="" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_20%]" />}
       <video
         ref={vid}
         muted

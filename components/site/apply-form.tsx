@@ -18,7 +18,7 @@ const STEPS: { title: string; fields: Field[] }[] = [
     fields: [
       { kind: "radio", name: "goal", label: "Your main goal", options: [["lose_5_10", "Lose 5–10 kg of fat"], ["lose_10_plus", "Lose more than 10 kg"], ["tone_strength", "Get stronger and more toned"], ["habits", "Build habits I can keep"]] },
       { kind: "text", name: "age", label: "Age", numeric: "numeric", placeholder: "e.g. 32" },
-      { kind: "text", name: "weight", label: "Current weight (kg)", numeric: "decimal", placeholder: "e.g. 68" },
+      { kind: "text", name: "weight", label: "Current weight (kg)", numeric: "decimal", placeholder: "e.g. 68", optional: true, hint: "Helps Bhavika prepare for your call." },
       { kind: "text", name: "profession", label: "Profession", auto: "organization-title", placeholder: "e.g. Software engineer, teacher, doctor" },
     ],
   },
@@ -33,15 +33,18 @@ const STEPS: { title: string; fields: Field[] }[] = [
 ];
 
 const ERR: Record<string, string> = {
-  goal: "Choose the goal that fits best.", age: "Enter your age in years.", weight: "Enter your weight in kg, e.g. 68.",
-  profession: "Tell us what you do for work.", name: "Enter your name.", email: "Enter an email like name@example.com.",
-  phone: "Enter your phone number with country code.",
+  goal: "Choose the goal closest to yours.", age: "Please enter your age in years, e.g. 32.", weight: "Please enter your weight in kg, e.g. 68, or leave it blank.",
+  profession: "Please tell us what you do for work.", name: "Please enter your name.", email: "Please check your email, e.g. name@example.com.",
+  phone: "Please enter your phone number with the country code, e.g. +91 98765 43210.",
 };
+
+// Fields that may be left empty (still checked when filled in)
+const OPTIONAL = new Set(["weight"]);
 
 function bad(name: string, v = "") {
   const s = v.trim();
   if (!(name in ERR)) return false;
-  if (!s) return true;
+  if (!s) return !OPTIONAL.has(name);
   if (name === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
   if (name === "phone") return !/^\+?[0-9\s\-()]{8,20}$/.test(s);
   if (name === "age") return !/^\d{2}$/.test(s) || +s < 16 || +s > 80;
@@ -50,13 +53,14 @@ function bad(name: string, v = "") {
   return false;
 }
 
-export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 minutes" }: { id?: string; heading?: string }) {
+export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 minutes", intro }: { id?: string; heading?: string; intro?: string }) {
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>({});
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [done, setDone] = useState(false);
   const started = useRef(false);
+  const sending = useRef(false);
   const card = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const utm = useRef<Record<string, string>>({});
@@ -102,8 +106,10 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    if (sending.current) return; // a second tap while the first is still sending
     if (!check(step)) return;
     if (values.company) return; // bot trap
+    sending.current = true;
     setStatus("sending");
     try {
       if (process.env.NEXT_PUBLIC_DEMO === "1") {
@@ -126,6 +132,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
       // Give the pixel a moment to send the Lead event before leaving the page
       window.setTimeout(() => window.location.assign(site.bookingUrl), 800);
     } catch {
+      sending.current = false;
       setStatus("error");
     }
   };
@@ -136,13 +143,15 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
     <div ref={card} className="scroll-mt-24 rounded-[28px] bg-paper p-6 text-ink shadow-[0_40px_120px_-40px_rgb(95_184_106/.45)] sm:p-9">
       {done ? (
         <div ref={resultRef} tabIndex={-1} className="rise outline-none">
-          <h2 className="t-display text-4xl">Thanks{first ? `, ${first}` : ""}. Now pick a time.</h2>
-          <p className="mt-4 text-ink/75">Taking you to book your 30-minute discovery call with Bhavika (₹99). She'll read your answers before you speak.</p>
-          <a href={site.bookingUrl} onClick={() => track("Schedule")} className="btn btn-green mt-6 w-full">Book my discovery call <ArrowRight className="arrow h-4 w-4" aria-hidden /></a>
+          <h2 className="t-display text-4xl">Thanks{first ? `, ${first}` : ""}. Now choose a time.</h2>
+          <p className="mt-4 text-ink/75">Taking you to Bhavika's booking page on Topmate, where you pick a slot for your 30-minute discovery call and pay ₹99 (INR) securely. Your call is confirmed once that payment goes through.</p>
+          <a href={site.bookingUrl} onClick={() => track("Schedule")} className="btn btn-green mt-6 w-full">Choose a time and pay ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></a>
+          <p className="mt-3 text-sm text-ink/70">Not redirected? Tap the button above.</p>
         </div>
       ) : (
         <form id={id} onSubmit={submit} noValidate>
           <h2 className="t-display text-3xl sm:text-4xl">{heading}</h2>
+          {intro && <p className="mt-3 text-ink/75">{intro}</p>}
           <div aria-hidden className="mt-5 flex gap-1.5">
             {STEPS.map((_, i) => <i key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-green" : "bg-ink/10")} />)}
           </div>
@@ -178,7 +187,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
                     </>
                   ) : (
                     <>
-                      <label htmlFor={fid} className="text-[0.9375rem] font-bold">{f.label}{f.optional && <span className="font-normal text-ink/50"> (optional)</span>}</label>
+                      <label htmlFor={fid} className="text-[0.9375rem] font-bold">{f.label}{f.optional && <span className="font-normal text-ink/70"> (optional)</span>}</label>
                       {f.hint && <span className="-mt-1 text-[0.8125rem] text-ink/70">{f.hint}</span>}
                       {f.area ? (
                         <textarea id={fid} name={f.name} value={values[f.name] ?? ""} placeholder={f.placeholder} onChange={(e) => set(f.name, e.target.value)}
@@ -205,17 +214,20 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
               <button type="button" onClick={() => check(step) && go(step + 1)} className="btn btn-ink flex-1">Continue <ArrowRight className="arrow h-4 w-4" aria-hidden /></button>
             ) : (
               <button type="submit" disabled={status === "sending"} className="btn btn-green flex-1 disabled:opacity-70">
-                {status === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending</> : <>Send my application <ArrowRight className="arrow h-4 w-4" aria-hidden /></>}
+                {status === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : <>Continue to booking <ArrowRight className="arrow h-4 w-4" aria-hidden /></>}
               </button>
             )}
           </div>
+          {step === STEPS.length - 1 && status !== "error" && (
+            <p className="mt-3 text-center text-sm text-ink/70">Next: choose a time and pay ₹99 securely on Topmate.</p>
+          )}
           {status === "error" && (
             <p role="alert" className="mt-3 text-sm font-semibold text-red-700">
-              Your application didn't send. Check your connection and try again
+              Sorry, your details didn't send. Please check your connection and try again
               {site.whatsapp ? <> or <a className="underline" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Bhavika, I'd like to apply for coaching.")}`}>message us on WhatsApp</a></> : null}.
             </p>
           )}
-          <p className="mt-4 text-[0.8125rem] text-ink/70">Your details go only to Bhavika and her team, to contact you about coaching. <a href="/privacy" className="underline">Privacy policy</a></p>
+          <p className="mt-4 text-[0.8125rem] text-ink/70">Your details are shared only with Bhavika and her team to arrange your call and respond to your coaching enquiry. <a href="/privacy" className="underline">Privacy policy</a></p>
         </form>
       )}
     </div>

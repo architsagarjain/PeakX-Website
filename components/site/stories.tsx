@@ -67,6 +67,10 @@ function Card({ s }: { s: Story }) {
 
 export default function Stories() {
   const rail = useRef<HTMLUListElement>(null);
+  // Hidden until there's at least one real story: empty "slot ready" cards look unfinished.
+  // Placeholders still mark where stories go in lib/stories.ts.
+  const real = stories.filter((s) => s.type !== "placeholder");
+  if (!real.length) return null;
   const step = (d: number) => rail.current?.scrollBy({ left: d * ((rail.current.firstElementChild as HTMLElement)?.offsetWidth + 16), behavior: "smooth" });
   return (
     <section id="stories" aria-labelledby="stories-title" className="overflow-hidden bg-black py-24 sm:py-36">
@@ -82,7 +86,7 @@ export default function Stories() {
           </div>
         </div>
         <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
-          {stories.map((s, i) => <Card key={i} s={s} />)}
+          {real.map((s, i) => <Card key={i} s={s} />)}
         </ul>
         <p className="mt-6 text-sm text-white/65">Results vary between people and depend on following the plan and completing check-ins.</p>
       </div>

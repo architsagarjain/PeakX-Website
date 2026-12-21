@@ -20,23 +20,29 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
 };
 
-/* Meta ads landing page (/start). Bhavika's video: vertical 9:16, H.264 MP4, ideally under 8 MB,
-   plus a poster image (first frame) of the same size. Put both in /public/media/bhavika/.
-   Until they're added, the page plays the site's hero film instead. */
+/* Meta ads landing page (/start).
+   Only real photos and video of Bhavika go here: the site's other imagery is AI-generated and shows a
+   fictional woman, so it must never stand in for her. Leave a field "" until the real file exists;
+   the hero is text-only when both photo and video are empty.
+   - photo: portrait of Bhavika, ideally 4:5 or 9:16, at least 900 px wide (/public/media/bhavika/).
+   - video: her intro, vertical 9:16 H.264 MP4 under 8 MB; the photo (or a first-frame still) is its poster.
+   - aboutPhoto: a second photo for "Meet Bhavika"; falls back to the hero photo. */
 export const landing = {
-  video: { src: "/media/hero-m.mp4", poster: "/media/hero-poster-m.webp" },
-  // video: { src: "/media/bhavika/intro.mp4", poster: "/media/bhavika/intro-poster.webp" },
-  proof: ["500+ women coached", "Featured in Times Square, New York", "ISSA certified coach"],
-  // What every ₹99 call includes, joined or not. PLACEHOLDER: put the guide's real name here.
-  callIncludes: ["Bhavika's fat-loss guide, free", "1 month of the PeakX Dashboard, free"],
+  photo: "", // e.g. "/media/bhavika/hero.webp"
+  video: "", // e.g. "/media/bhavika/intro.mp4"
+  aboutPhoto: "",
+  // Shown once, beside the hero button. The other credentials live in "Meet Bhavika".
+  proof: ["500+ women coached", "ISSA certified coach", "Featured in Times Square, New York"],
+  // The guide's name is a placeholder until Bhavika confirms its title.
+  guideName: "Bhavika's fat-loss guide",
   conditions: ["PCOS", "Thyroid", "Postpartum"],
 };
 
 export const faqs: { q: string; a: string }[] = [
-  { q: "How much does coaching cost?", a: "It depends on the length of your program: 12, 24 or 48 weeks. Longer programs cost less per month. If coaching is right for you, Bhavika explains the programmes and prices at the end of your discovery call." },
+  { q: "How much does coaching cost?", a: "It depends on the length of your programme: 12, 24 or 48 weeks. Longer programmes cost less per month. If coaching is right for you, Bhavika explains the programmes and prices at the end of your discovery call." },
   { q: "Will I really keep eating rice and sweets?", a: "Yes. Your diet plan is built from the food you already eat. You learn portions and balance, not a list of banned foods." },
-  { q: "How much weight can I lose in 12 weeks?", a: "Clients who complete every check-in typically lose 5–8 kg of fat in 12 weeks. If your goal is bigger, the 24-week program is the realistic route, and it costs less per month." },
-  { q: "Do I need a gym?", a: "No. Plans work at home with a pair of dumbbells, or in a gym. Tell us what you have access to in your application." },
+  { q: "How much weight can I lose in 12 weeks?", a: "Clients who complete every check-in typically lose 5–8 kg of fat in 12 weeks. If your goal is bigger, the 24-week programme is the realistic route, and it costs less per month." },
+  { q: "Do I need a gym?", a: "No. Plans work at home with a pair of dumbbells, or in a gym. Tell Bhavika what you have access to on your discovery call." },
   { q: "I'm vegetarian, Jain or vegan. Will that work?", a: "Yes. Every diet plan is written for your preferences, including protein targets that work without meat." },
   { q: "I live in the US. Can I join?", a: "Yes. Many clients are in the US. Check-ins happen on WhatsApp and email, so time zones aren't a problem, and calls are scheduled at a time that suits you." },
   { q: "I have a medical condition. Can I still apply?", a: "Mention it in your application. Bhavika will tell you honestly on the call whether coaching is right for you, and may ask you to check with your doctor first." },
