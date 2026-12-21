@@ -114,7 +114,7 @@ export default function StartPage() {
                   <LpVideo src={landing.video} poster={landing.photo || ""} className="h-[38svh] min-h-[240px] lg:aspect-[4/5] lg:h-auto lg:min-h-0 lg:rounded-[28px]" />
                 ) : (
                   <div className="relative h-[38svh] min-h-[240px] overflow-hidden bg-carbon lg:aspect-[4/5] lg:h-auto lg:min-h-0 lg:rounded-[28px]">
-                    <Image src={landing.photo} alt="Bhavika Agarwal, PeakX coach" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_20%]" />
+                    <Image src={landing.photo} alt="Bhavika Agarwal, PeakX coach" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_12%]" />
                   </div>
                 )}
                 <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#000,rgb(0_0_0/0))] lg:hidden" />

@@ -28,9 +28,10 @@ export const site = {
    - video: her intro, vertical 9:16 H.264 MP4 under 8 MB; the photo (or a first-frame still) is its poster.
    - aboutPhoto: a second photo for "Meet Bhavika"; falls back to the hero photo. */
 export const landing = {
-  photo: "", // e.g. "/media/bhavika/hero.webp"
-  video: "", // e.g. "/media/bhavika/intro.mp4"
-  aboutPhoto: "",
+  // Both cropped from Bhavika's own Instagram highlights ("Coaching Style"), captions removed
+  photo: "/media/bhavika/hero.webp", // reading on her terrace
+  video: "", // e.g. "/media/bhavika/intro.mp4" (the photo becomes its poster)
+  aboutPhoto: "/media/bhavika/at-work.webp", // at her desk
   // Shown once, beside the hero button. The other credentials live in "Meet Bhavika".
   proof: ["500+ women coached", "ISSA certified coach", "Featured in Times Square, New York"],
   // The guide's name is a placeholder until Bhavika confirms its title.
