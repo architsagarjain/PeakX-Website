@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, Gift, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, MessageCircle, Repeat, UtensilsCrossed, Video } from "lucide-react";
 import Logo from "@/components/site/logo";
 import LpVideo from "@/components/site/lp-video";
 import ApplyForm from "@/components/site/apply-form";
@@ -121,13 +121,16 @@ export default function StartPage() {
             </div>
             <div>
               <div className="rounded-[22px] border border-green/40 bg-green/[0.06] p-6">
-                <p className="font-bold">Your ₹99 call includes</p>
-                <ul className="mt-3 grid gap-2">
-                  {["A 30-minute 1-on-1 discovery call with Bhavika", ...landing.callIncludes].map((t) => (
-                    <li key={t} className="flex items-start gap-3"><Gift className="mt-0.5 h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>
+                <p className="t-display t-h3">Worth {landing.callValue}. Yours for ₹99.</p>
+                <ul className="mt-4 grid gap-3">
+                  {landing.callIncludes.map((t) => (
+                    <li key={t} className="flex items-center gap-3 leading-snug">
+                      <span className="shrink-0 rounded-full bg-green/15 px-2.5 py-0.5 text-xs font-bold tracking-[0.08em] text-green">FREE</span>
+                      {t}
+                    </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-sm text-white/70">Yours whether or not you join coaching.</p>
+                <a href="#start-apply" className="btn btn-green mt-6 w-full">Book your call for ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></a>
               </div>
               <ul className="mt-8 grid gap-3">
                 {[

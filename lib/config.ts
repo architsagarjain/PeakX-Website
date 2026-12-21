@@ -28,7 +28,8 @@ export const landing = {
   // video: { src: "/media/bhavika/intro.mp4", poster: "/media/bhavika/intro-poster.webp" },
   proof: ["500+ women coached", "Featured in Times Square, New York", "ISSA certified coach"],
   // What every ₹99 call includes, joined or not. PLACEHOLDER: put the guide's real name here.
-  callIncludes: ["Bhavika's fat-loss guide, free", "1 month of the PeakX Dashboard, free"],
+  callIncludes: ["Bhavika's fat-loss guide", "1 month of the PeakX Dashboard"],
+  callValue: "₹10,000",
   conditions: ["PCOS", "Thyroid", "Postpartum"],
 };
 
