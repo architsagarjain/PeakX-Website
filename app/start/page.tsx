@@ -25,14 +25,14 @@ const CTA = "Book my ₹99 discovery call";
 
 const steps = [
   { icon: ClipboardList, when: "3 minutes", title: "Apply", body: "A few details about you and your goal." },
-  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Discovery call", body: "A conversation, not a coaching session: Bhavika learns your goal and routine, and tells you honestly whether coaching is right for you." },
-  { icon: Dumbbell, when: "After the call", title: "Choose your programme", body: "If it's a fit, she explains the coaching programmes. Your custom plans are written only once you join." },
+  { icon: CalendarCheck, when: "30 minutes · ₹99", title: "Discovery call", body: "A conversation, not a coaching session. Bhavika learns about your goal and routine and tells you honestly whether coaching will work for you." },
+  { icon: Dumbbell, when: "After the call", title: "Choose your programme", body: "If it's a fit, she walks you through the programmes. She writes your plans only after you join." },
 ];
 
 const reasons = [
-  ["Keep your favourite food", "Chole bhature, pizza night, Sunday biryani. You learn portions and balance, not a list of banned foods."],
-  ["Built around your day", "Home or gym, 30–45 minutes. Plans fit your calendar, your kitchen and your travel."],
-  ["A coach every week", "Weekly check-ins and WhatsApp access, so a bad week never turns into a lost month."],
+  ["Keep your favourite food", "Pizza night and chole bhature stay on the menu. You learn how much to eat and what to pair them with."],
+  ["Built around your day", "Train at home or in a gym for 30 to 45 minutes. Your plan works around your calendar, including the weeks you travel."],
+  ["A coach every week", "With a weekly check-in and WhatsApp access, a bad week doesn't turn into a lost month."],
 ] as const;
 
 const included = [
@@ -45,10 +45,10 @@ const included = [
 ];
 
 const lpFaqs = [
-  { q: "What happens on the ₹99 call?", a: "It's a 30-minute discovery call, not a coaching session. Bhavika reads your application first, then asks about your goal, routine, food and what has held you back, and tells you honestly whether coaching is right for you. If it is, she explains the programmes and prices at the end. Your custom training and diet plans are written only after you join." },
+  { q: "What happens on the ₹99 call?", a: "You talk to Bhavika for 30 minutes about your goal, your routine, your food and what has got in the way before. She reads your application beforehand. By the end she'll tell you honestly whether coaching will work for you, and if it will, she explains the programmes and what they cost. It's a discovery call, so your training and diet plans come later, once you join." },
   faqs[0],
-  { q: "Why is the call ₹99 and not free?", a: "It keeps the calendar for women who are serious about starting, so Bhavika can give every call her full attention. And you get more than the call: Bhavika's fat-loss guide and one month of the PeakX Dashboard are yours free, whether or not you join coaching." },
-  { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and after pregnancy, and builds your plan around it once you join. Mention it in your application. She may ask you to check with your doctor first." },
+  { q: "Why is the call ₹99 and not free?", a: "The fee keeps Bhavika's calendar for women who are ready to start, so each call gets her full attention. You also get her fat-loss guide and a month of the PeakX Dashboard free, whether or not you join coaching." },
+  { q: "I have PCOS, thyroid issues or recently had a baby. Can you help?", a: "Yes. Bhavika coaches women with PCOS, thyroid conditions and new mothers, and builds your plan around it once you join. Tell her about it on your call. She may ask you to check with your doctor first." },
   faqs[1],
   faqs[3],
   faqs[5],
@@ -82,7 +82,7 @@ export default function StartPage() {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-green sm:text-sm">1-on-1 coaching with Bhavika Agarwal</p>
               <h1 id="lp-title" className="t-display mt-3 max-w-[12ch] text-[clamp(2.1rem,6vw,5rem)] sm:mt-4">Get fit without giving up your favourite food.</h1>
               <p className="mt-4 max-w-[44ch] text-white/75 sm:mt-5 sm:text-lg">
-                A workout and diet plan built around your routine, by a coach who has helped 500+ women. No crash diets, no hours in the gym.
+                A workout and diet plan built around your routine, from a coach who has helped 500+ women. You won't need crash diets or hours in the gym.
               </p>
               <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
               <ul aria-label="Why women trust Bhavika" className="mt-7 flex flex-wrap gap-2">

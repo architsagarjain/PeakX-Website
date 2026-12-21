@@ -43,7 +43,7 @@ export const landing = {
 
 export const faqs: { q: string; a: string }[] = [
   { q: "How much does coaching cost?", a: "It depends on the length of your programme: 12, 24 or 48 weeks. Longer programmes cost less per month. If coaching is right for you, Bhavika explains the programmes and prices at the end of your discovery call." },
-  { q: "Will I really keep eating rice and sweets?", a: "Yes. Your diet plan is built from the food you already eat. You learn portions and balance, not a list of banned foods." },
+  { q: "Will I really keep eating rice and sweets?", a: "Yes. Your diet plan starts from the food you already eat, and you learn the portions that work for you." },
   { q: "How much weight can I lose in 12 weeks?", a: "Clients who complete every check-in typically lose 5–8 kg of fat in 12 weeks. If your goal is bigger, the 24-week programme is the realistic route, and it costs less per month." },
   { q: "Do I need a gym?", a: "No. Plans work at home with a pair of dumbbells, or in a gym. Tell Bhavika what you have access to on your discovery call." },
   { q: "I'm vegetarian, Jain or vegan. Will that work?", a: "Yes. Every diet plan is written for your preferences, including protein targets that work without meat." },
