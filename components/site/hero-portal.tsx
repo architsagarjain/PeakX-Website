@@ -98,7 +98,7 @@ export default function HeroPortal({ fontFamily }: { fontFamily: string }) {
       {/* After the dive: one short pitch, centred in the frame, nothing pinned to the edges */}
       <div className="relative flex min-h-[var(--gp-height,100svh)] items-center portrait:items-end">
         <div className="mx-auto w-full max-w-[1320px] px-4 py-24 sm:px-8 portrait:pb-14 portrait:pt-0">
-          <h2 className="t-display max-w-[12ch] text-[clamp(1.9rem,6.2vw,5.8rem)]">Built around your life. Not a 1,200-calorie app.</h2>
+          <h2 className="t-display max-w-[12ch] text-[clamp(1.9rem,6.2vw,5.8rem)]">A plan built around your life.</h2>
           <p className="mt-6 max-w-[42ch] text-base text-white/80 sm:text-lg md:text-xl">
             Your training, cardio and diet plan, written around your calendar and your kitchen, with a check-in every single week.
           </p>

@@ -17,7 +17,7 @@ export default function Offer() {
     <section id="included" aria-labelledby="inc-title" className="bg-black py-24 sm:py-36">
       <div className="mx-auto grid max-w-[1320px] gap-14 px-4 sm:px-8 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="inc-title" className="t-display t-h2">Everything written for you. Nothing copy‑paste.</h2>
+          <h2 id="inc-title" className="t-display t-h2">Every plan written for you.</h2>
           <p className="mt-6 max-w-[40ch] text-lg text-white/65">
             Bhavika writes every plan herself. Her assistant coach handles your day-to-day questions and follow-ups.
           </p>

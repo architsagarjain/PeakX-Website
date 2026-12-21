@@ -117,9 +117,9 @@ export function Guarantee({ cta = "Start my application" }: { cta?: string }) {
       {/* The logo's slash: desktop only, faint and behind the copy (on phones it ran through the text) */}
       <div aria-hidden className="absolute -right-44 -top-20 hidden h-[160%] w-[3px] -rotate-[38deg] bg-ink/15 lg:block" />
       <div className="relative mx-auto grid max-w-[1320px] gap-10 px-4 sm:px-8 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-20">
-        <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Do the work. Miss your target, and she keeps coaching you, free.</h2>
+        <h2 id="g-title" className="t-display t-h2 max-w-[13ch]">Miss your target? Bhavika keeps coaching you at no cost.</h2>
         <div>
-          <p className="text-lg font-medium">When you join, you and Bhavika agree on a realistic 12-week target. If you follow your agreed plan and complete the required check-ins but don't reach that target, coaching continues at no additional cost until you do.</p>
+          <p className="text-lg font-medium">When you join, you agree on a realistic 12-week target together. If you follow the plan and still fall short, she coaches you for free until you get there.</p>
           <p className="mt-6 font-bold">To qualify, you:</p>
           <ul className="mt-3 grid gap-3">
             {["Complete every weekly check-in", "Follow the agreed training and diet plan", "Submit the required form-review videos"].map((t) => (
