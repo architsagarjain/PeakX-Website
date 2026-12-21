@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   Client stories, shown on the home page and /apply in this order.
+   Client stories, shown on the home page, /apply and /start in this order.
    Put media in /public/clients/ and reference it as "/clients/file.mp4".
 
    { type: "video", src: "/clients/neha.mp4", poster: "/clients/neha.webp",
@@ -9,7 +9,8 @@
 
    - Only publish with the client's written consent.
    - Videos: vertical 9:16, under 30 s, ~720×1280 H.264 MP4 under 4 MB, plus a poster image.
-   - No side-by-side before/after photos if this page runs Meta ads.
+   - Side-by-side before/after photos are included at the owner's request. Meta can reject ads whose
+     landing page shows them; if that happens, remove the progress-photo entries and keep the messages.
    - Use the real result and timeframe. Never round up.
    Placeholder entries show an empty slot. Delete them once real stories are in.
    ───────────────────────────────────────────────────────────── */
@@ -17,13 +18,20 @@ export type Story =
   | { type: "video"; src: string; poster: string; name: string; meta?: string; result?: string }
   | { type: "photo"; src: string; name: string; meta?: string; result?: string }
   | { type: "quote"; quote: string; name: string; meta?: string; result?: string }
+  // A story image Bhavika already posted on Instagram (it carries its own captions). alt = what it says.
+  | { type: "shot"; src: string; alt: string }
   | { type: "placeholder"; kind: "video" | "photo" | "quote" };
 
+/* From Bhavika's Instagram highlights ("Transformations", "Client Wins"), resized to 720 px wide.
+   Ones with Instagram-only "DM COACH" prompts were left out or cropped. */
 export const stories: Story[] = [
-  { type: "placeholder", kind: "video" },
-  { type: "placeholder", kind: "quote" },
-  { type: "placeholder", kind: "video" },
-  { type: "placeholder", kind: "photo" },
-  { type: "placeholder", kind: "quote" },
-  { type: "placeholder", kind: "video" },
+  { type: "shot", src: "/clients/shruti.webp", alt: "Shruti, a busy working professional: progress photos. She lost 4 kg despite having PCOS." },
+  { type: "shot", src: "/clients/chaya.webp", alt: "Chaya's message to Bhavika: coaching was a game-changer; she went from 4,000 to 10,000 steps a day, built a sustainable lifestyle and lost 5 inches from her waist in 3 months." },
+  { type: "shot", src: "/clients/harmanpreet.webp", alt: "Harmanpreet, who works in admin and lives in Canada: progress photos. She fixed her posture, improved her lifestyle and dropped weight." },
+  { type: "shot", src: "/clients/akshara.webp", alt: "Akshara's letter to Bhavika thanking her for 3 months of follow-ups and support. Akshara lost 5 kg of fat in 90 days while working as a dentist in the Gulf." },
+  { type: "shot", src: "/clients/divya.webp", alt: "Divya, an NRI who barely had time for herself: progress photos. She lost weight and ran a 10K marathon." },
+  { type: "shot", src: "/clients/advaitha.webp", alt: "Advaitha's message: working with Bhavika was a great experience, with workout plans built around her schedule, practical diet advice and better sleep. A medical student, she went from 68 kg to 63 kg." },
+  { type: "shot", src: "/clients/nidhi.webp", alt: "Nidhi, a mom and working professional in the USA: progress photos. She lost 6 kg while managing work, family and time zones." },
+  { type: "shot", src: "/clients/poornima.webp", alt: "Poornima's messages: she feels the change in many aspects of her life after 5 weeks. She went from 69 to 64 kg, ran a 5K for the first time and is preparing for the next one." },
+  { type: "shot", src: "/clients/manjot.webp", alt: "Manjot, a medical student pursuing her PhD and living away from home: progress photos, from 62.7 kg to 57.5 kg." },
 ];

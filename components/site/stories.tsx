@@ -8,6 +8,16 @@ function Card({ s }: { s: Story }) {
   const [playing, setPlaying] = useState(false);
   const vid = useRef<HTMLVideoElement>(null);
 
+  if (s.type === "shot") {
+    // A story Bhavika already posted (progress photos or a client's message, with its own captions): shown whole
+    return (
+      <li className="snap-start overflow-hidden rounded-[22px] bg-carbon">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={s.src} alt={s.alt} width={720} height={1280} loading="lazy" decoding="async" className="aspect-[9/16] h-auto w-full object-cover object-top" />
+      </li>
+    );
+  }
+
   if (s.type === "placeholder") {
     const Icon = s.kind === "video" ? Video : s.kind === "photo" ? ImageIcon : Quote;
     const label = s.kind === "video" ? "Client video" : s.kind === "photo" ? "Progress photo" : "Client words";
@@ -77,8 +87,8 @@ export default function Stories() {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
           <div>
-            <h2 id="stories-title" className="t-display t-h2 max-w-[13ch]">Women who did the 12 weeks.</h2>
-            <p className="mt-5 text-lg text-white/60">Real clients, in their own words, shared with permission.</p>
+            <h2 id="stories-title" className="t-display t-h2 max-w-[13ch]">Women who did the work.</h2>
+            <p className="mt-5 text-lg text-white/70">Progress and messages from Bhavika's clients, as shared on her Instagram.</p>
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={() => step(-1)} aria-label="Previous stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronLeft className="h-5 w-5" /></button>
