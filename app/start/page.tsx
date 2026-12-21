@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Check, ClipboardList, Dumbbell, HeartHandshake, MessageCircle, Repeat, UserCheck, UtensilsCrossed, Video } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, ClipboardList, Dumbbell, HeartHandshake, LayoutDashboard, LineChart, ListChecks, MessageCircle, Plus, Repeat, Sparkles, UserCheck, UtensilsCrossed, Video } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/site/logo";
 import LpVideo from "@/components/site/lp-video";
@@ -21,6 +21,163 @@ export const metadata: Metadata = {
 };
 
 const CTA = "Book Your ₹99 Discovery Call";
+
+/* ── Phone version (below 1024 px): its own shorter copy, the booking form first ── */
+const M_CTA = "Book Now";
+const mTrust = [
+  { icon: UserCheck, label: "Expert-Led Guidance" },
+  { icon: ClipboardList, label: "Personalised Fitness Plans" },
+  { icon: LineChart, label: "Track Your Progress" },
+];
+const mWhy = [
+  { icon: Sparkles, label: "Personalised Approach" },
+  { icon: UserCheck, label: "Expert Guidance" },
+  { icon: LineChart, label: "Progress Tracking" },
+  { icon: ListChecks, label: "Structured Fitness Plans" },
+];
+// Real PeakX Dashboard screens with the app's sample account (shown as "Priya"), labelled on the page
+const mShots = [
+  { src: "/media/dashboard/week.webp", alt: "PeakX Dashboard home: calories left today, protein, carbs and fat" },
+  { src: "/media/dashboard/insights.webp", alt: "PeakX Dashboard insights: average calories, training volume, heart rate and sleep" },
+  { src: "/media/dashboard/meals.webp", alt: "PeakX Dashboard weekly plan: the day's workout and meals against the calorie target" },
+];
+const mBonuses = [
+  { icon: BookOpen, title: "Bhavika's Fat-Loss Guide", body: "A guide to help you get started." },
+  { icon: LayoutDashboard, title: "1 Month of Free PeakX Dashboard Access", body: "Track your fitness journey at no extra cost." },
+];
+const mSteps = [
+  { title: "Book Your Session", body: "Choose a convenient time." },
+  { title: "Get Your Plan", body: "Understand the right approach for your goals." },
+  { title: "Track Your Progress", body: "Stay consistent and monitor your journey." },
+];
+const mFaqs = [
+  { q: "Who is PeakX for?", a: "Anyone looking for structured, personalised fitness guidance." },
+  { q: "Do I need prior fitness experience?", a: "No. Your fitness journey can start wherever you are." },
+  { q: "What do I get with PeakX?", a: "You get access to the fitness guidance and dashboard benefits outlined above." },
+  { q: "How do I get started?", a: "Simply book your session using the booking form on this page." },
+];
+const mH2 = "t-display text-[1.6rem] leading-tight";
+
+function MobileStart() {
+  return (
+    <div className="lg:hidden">
+      {/* 1. Hero with the booking form straight away: no image before it */}
+      <section id="book" data-cta-zone aria-labelledby="m-title" className="scroll-mt-2 bg-black px-4 pb-8 pt-[84px] sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h1 id="m-title" className="t-display text-[2rem] leading-[1.05]">Your Fitness Journey Starts Here.</h1>
+          <p className="mt-3 text-white/75">Personalised fitness guidance to help you reach your goals.</p>
+          <p className="mt-1 font-semibold text-green">Book your session today.</p>
+          <div className="mt-5"><ApplyForm id="start-apply-m" heading={CTA} /></div>
+        </div>
+      </section>
+
+      {/* 2. Trust indicators */}
+      <section aria-label="Why PeakX" className="border-y border-white/10 bg-carbon px-4 py-5 sm:px-8">
+        <ul className="mx-auto grid max-w-[560px] grid-cols-3 gap-2 text-center">
+          {mTrust.map(({ icon: Icon, label }) => (
+            <li key={label} className="grid justify-items-center gap-2 text-[0.8125rem] font-semibold leading-snug">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-green text-ink"><Icon className="h-4 w-4" aria-hidden /></span>{label}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. Testimonials, swipeable */}
+      <Stories id="stories-m" small title="Real People. Real Progress." intro="See how others are transforming their fitness journeys." note="Results vary from person to person and depend on following the plan and completing regular check-ins." />
+
+      {/* 4. Why PeakX */}
+      <section aria-labelledby="m-why" className="bg-paper px-4 py-8 text-ink sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink/70">Why PeakX?</p>
+          <h2 id="m-why" className={`${mH2} mt-2`}>Fitness That Fits Your Life.</h2>
+          <p className="mt-2 text-ink/75">No one-size-fits-all plans. Get guidance designed around your goals, lifestyle and progress.</p>
+          <ul className="mt-5 grid grid-cols-2 gap-2">
+            {mWhy.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-2.5 rounded-2xl bg-white p-3.5 text-[0.9375rem] font-semibold leading-snug"><Icon className="h-5 w-5 shrink-0 text-green-deep" aria-hidden />{label}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. PeakX Dashboard, real screens with sample data */}
+      <section aria-labelledby="m-dash" className="overflow-hidden bg-black py-8">
+        <div className="mx-auto max-w-[560px] px-4 sm:px-8">
+          <h2 id="m-dash" className={mH2}>Your Fitness Journey, All in One Place.</h2>
+          <p className="mt-2 text-white/70">Track your workouts, monitor progress and stay on top of your fitness goals with the PeakX Dashboard.</p>
+          <ul className="-mx-4 mt-5 grid snap-x snap-mandatory auto-cols-[62%] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8">
+            {mShots.map((d) => (
+              <li key={d.src} className="snap-start overflow-hidden rounded-[22px] border border-white/10">
+                <Image src={d.src} alt={d.alt} width={540} height={1080} sizes="62vw" className="h-auto w-full" />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-white/60">Screens from the PeakX Dashboard, shown with sample data.</p>
+        </div>
+      </section>
+
+      {/* 6. Free bonuses */}
+      <section aria-labelledby="m-bonus" className="bg-carbon px-4 py-8 sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-bonus" className={mH2}>A Little Extra. On Us.</h2>
+          <p className="mt-2 text-white/70">Get more value with these complimentary benefits:</p>
+          <ul className="mt-5 grid gap-3">
+            {mBonuses.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="grid grid-cols-[40px_1fr] items-start gap-3 rounded-2xl border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-4">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-green text-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+                <div>
+                  <h3 className="font-bold">{title} <span className="ml-1 rounded-full bg-green/15 px-2 py-0.5 align-middle text-[0.6875rem] font-bold tracking-[0.12em] text-green">FREE</span></h3>
+                  <p className="mt-1 text-white/70">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. How it works */}
+      <section aria-labelledby="m-how" className="bg-black px-4 py-8 sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-how" className={mH2}>Getting Started Is Easy.</h2>
+          <ol className="mt-5 grid gap-3">
+            {mSteps.map(({ title, body }, i) => (
+              <li key={title} className="grid grid-cols-[44px_1fr] items-center gap-3 rounded-2xl bg-carbon-2 p-4">
+                <span className="t-display text-2xl text-green">0{i + 1}</span>
+                <div><h3 className="font-bold">{title}</h3><p className="text-white/70">{body}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 8. FAQs */}
+      <section aria-labelledby="m-faq" className="border-t border-white/10 bg-black px-4 py-8 sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-faq" className={mH2}>Frequently Asked Questions</h2>
+          <div className="mt-3">
+            {mFaqs.map((f) => (
+              <details key={f.q} className="group border-b border-white/15">
+                <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+                  {f.q}<Plus className="h-5 w-5 shrink-0 text-green transition-transform group-open:rotate-45" aria-hidden />
+                </summary>
+                <p className="pb-4 text-white/70">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Final CTA */}
+      <section aria-labelledby="m-final" data-cta-zone className="bg-carbon px-4 py-10 text-center sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-final" className={mH2}>Ready to Take the First Step?</h2>
+          <p className="mt-2 text-white/75">Your fitness goals deserve a plan.<br />Book your session with PeakX today.</p>
+          <p className="mt-1 font-semibold text-green">Let's get started.</p>
+          <Link href="#book" className="btn btn-green mt-5 w-full">{M_CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+        </div>
+      </section>
+    </div>
+  );
+}
 
 const steps = [
   { icon: ClipboardList, title: "Apply", body: "Tell us a little about yourself, your fitness goals and your daily routine. It takes just 3 minutes." },
@@ -83,6 +240,9 @@ export default function StartPage() {
       </header>
 
       <main id="main">
+        <MobileStart />
+        {/* ── Desktop version (1024 px and up) ── */}
+        <div className="hidden lg:block">
         {/* 1. Hero */}
         <section aria-labelledby="lp-title" className="relative isolate bg-black lg:pb-24 lg:pt-28">
           <div className="mx-auto grid max-w-[1320px] lg:grid-cols-[1fr_420px] lg:items-center lg:gap-20 lg:px-8">
@@ -91,7 +251,12 @@ export default function StartPage() {
                 <LpVideo src={landing.video} poster={landing.photo} className="h-[40svh] min-h-[240px] [@media(max-height:620px)]:h-[30svh] [@media(max-height:620px)]:min-h-[170px] lg:aspect-[9/16] lg:h-auto lg:min-h-0 lg:rounded-[28px]" />
               ) : (
                 <div className="relative h-[40svh] min-h-[240px] [@media(max-height:620px)]:h-[30svh] [@media(max-height:620px)]:min-h-[170px] overflow-hidden bg-carbon lg:aspect-[9/16] lg:h-auto lg:min-h-0 lg:rounded-[28px]">
-                  <Image src={landing.photo} alt="Bhavika Agarwal, PeakX coach" fill priority fetchPriority="high" sizes="(min-width: 1024px) 420px, 100vw" className="object-cover object-[50%_12%]" />
+                  {/* Only screens 1024 px and up fetch the photo; phones get a 1-pixel placeholder */}
+                  <picture>
+                    <source media="(min-width: 1024px)" srcSet={landing.photo} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bhavika Agarwal, PeakX coach" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_12%]" />
+                  </picture>
                 </div>
               )}
               <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(0deg,#000,rgb(0_0_0/0))] lg:hidden" />
@@ -258,6 +423,7 @@ export default function StartPage() {
             <Link href="#apply" className="btn btn-green mt-8">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
           </div>
         </section>
+        </div>
       </main>
 
       {/* 13. Footer. Add the Terms & Conditions link here once that page exists. */}
@@ -269,7 +435,7 @@ export default function StartPage() {
           <p className="max-w-[80ch] text-xs">Coaching is not a substitute for medical advice. Results vary from person to person and depend on following the programme. This website is not affiliated with Facebook, Instagram or Meta Platforms, Inc.</p>
         </div>
       </footer>
-      <MobileCta label={CTA} />
+      <MobileCta label={M_CTA} href="#book" until="lg" />
     </div>
   );
 }

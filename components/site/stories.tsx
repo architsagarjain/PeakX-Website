@@ -83,7 +83,9 @@ export default function Stories({
   title = "Women who did the work.",
   intro = "Progress and messages from Bhavika's clients, as shared on her Instagram.",
   note = "Results vary between people and depend on following the plan and completing check-ins.",
-}: { compact?: boolean; title?: string; intro?: string; note?: string }) {
+  id = "stories",
+  small = false,
+}: { compact?: boolean; title?: string; intro?: string; note?: string; id?: string; small?: boolean }) {
   const rail = useRef<HTMLUListElement>(null);
   // Hidden until there's at least one real story: empty "slot ready" cards look unfinished.
   // Placeholders still mark where stories go in lib/stories.ts.
@@ -91,14 +93,14 @@ export default function Stories({
   if (!real.length) return null;
   const step = (d: number) => rail.current?.scrollBy({ left: d * ((rail.current.firstElementChild as HTMLElement)?.offsetWidth + 16), behavior: "smooth" });
   return (
-    <section id="stories" aria-labelledby="stories-title" className={`overflow-hidden bg-black ${compact ? "pb-14 pt-6 sm:pb-20 sm:pt-10" : "py-24 sm:py-36"}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`overflow-hidden bg-black ${small ? "py-8" : compact ? "pb-14 pt-6 sm:pb-20 sm:pt-10" : "py-24 sm:py-36"}`}>
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
+        <div className={`flex flex-wrap items-end justify-between ${small ? "mb-5 gap-4" : "mb-12 gap-8"}`}>
           <div>
-            <h2 id="stories-title" className="t-display t-h2 max-w-[13ch]">{title}</h2>
-            <p className="mt-5 text-lg text-white/70">{intro}</p>
+            <h2 id={`${id}-title`} className={small ? "t-display text-[1.6rem] leading-tight" : "t-display t-h2 max-w-[13ch]"}>{title}</h2>
+            <p className={small ? "mt-2 text-white/70" : "mt-5 text-lg text-white/70"}>{intro}</p>
           </div>
-          <div className="flex gap-2">
+          <div className={small ? "hidden" : "flex gap-2"}>
             <button type="button" onClick={() => step(-1)} aria-label="Previous stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronLeft className="h-5 w-5" /></button>
             <button type="button" onClick={() => step(1)} aria-label="Next stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronRight className="h-5 w-5" /></button>
           </div>

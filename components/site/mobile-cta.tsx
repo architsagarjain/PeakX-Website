@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * is on screen, while someone is typing (so it never sits on top of the keyboard), and near the top.
  * Sits above the iPhone home indicator.
  */
-export default function MobileCta({ href = "#apply", label = "Apply for coaching" }: { href?: string; label?: string }) {
+export default function MobileCta({ href = "#apply", label = "Apply for coaching", until = "md" }: { href?: string; label?: string; until?: "md" | "lg" }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     const zones = document.querySelectorAll("[data-cta-zone], #apply, footer");
@@ -38,7 +38,7 @@ export default function MobileCta({ href = "#apply", label = "Apply for coaching
     <div
       aria-hidden={!on}
       className={cn(
-        "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 transition-transform duration-300 md:hidden",
+        "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 transition-transform duration-300", until === "lg" ? "lg:hidden" : "md:hidden",
         on ? "translate-y-0" : "pointer-events-none translate-y-[calc(100%+2rem)]"
       )}
     >
