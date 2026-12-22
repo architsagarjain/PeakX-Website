@@ -166,7 +166,7 @@ function MobileStart() {
       {/* The guarantee, same terms as on desktop */}
       <section aria-labelledby="m-guar" className="bg-green px-4 py-8 text-ink sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-guar" className={mH2}>Miss Your 12-Week Target? Your Coaching Continues Free.</h2>
+          <h2 id="m-guar" className={mH2}>Miss Your 12-Week Target? Bhavika Keeps Coaching You at No Cost.</h2>
           <p className="mt-3 text-sm font-bold">{guaranteeCopy.lead}</p>
           <ul className="mt-2 grid gap-2">
             {guaranteeCopy.conditions.map((t) => <li key={t} className="flex items-center gap-2.5 font-semibold"><Check className="h-5 w-5 shrink-0" aria-hidden />{t}</li>)}
@@ -218,10 +218,10 @@ const whyBhavika = [
 const aboutBhavika = ["Former National-Level Badminton Player", "ISSA-Certified Coach", "NASM / AFAA Nutrition", "114K Instagram Followers"];
 
 const whyPeakx = [
-  ["Keep Eating Your Favourite Foods", "Love chole bhature, pizza nights or Sunday biryani? You don't have to give them up. Learn how to manage portions and balance your meals without following a list of food restrictions."],
-  ["A Plan That Fits Your Routine", "Whether you work out at home or in a gym, your workouts take just 30–45 minutes. Your plan is designed around your schedule, food preferences and travel."],
-  ["Personal Coaching Every Week", "Get weekly check-ins and WhatsApp support from your coach. Even when you have a difficult week, you'll have the guidance to get back on track."],
-] as const;
+  { icon: UtensilsCrossed, title: "Keep Your Favourite Foods", body: "Yes, even chole bhature and pizza." },
+  { icon: CalendarCheck, title: "Fits Your Routine", body: "30 to 45 minutes, at home or in a gym." },
+  { icon: MessageCircle, title: "Support Every Week", body: "Check-ins, plus help on WhatsApp." },
+];
 
 const included = [
   { icon: Dumbbell, title: "Personalised Workout Plan", body: "Work out at home or in the gym with a plan designed for your fitness level and goals." },
@@ -357,7 +357,7 @@ export default function StartPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 border-t border-white/10 pt-5"><span className="font-bold text-green">And the best part?</span> You get all three, even if you decide not to join the coaching programme.</p>
+              <p className="mt-6 border-t border-white/10 pt-5 font-semibold">All three are yours, even if you don't join coaching.</p>
             </div>
           </div>
         </section>
@@ -405,16 +405,18 @@ export default function StartPage() {
         {/* 7. Why PeakX */}
         <section aria-labelledby="why-title" className="bg-paper py-14 text-ink sm:py-20">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-ink/70">Why PeakX?</p>
-            <h2 id="why-title" className="t-display t-h2 mt-3 max-w-[20ch]">Free Plans Are Everywhere. The Right Plan for Your Life Is What Matters.</h2>
-            <div className="mt-8 grid gap-3 md:grid-cols-3">
-              {whyPeakx.map(([t, b]) => (
-                <div key={t} className="rounded-[20px] bg-white p-6">
-                  <h3 className="t-display t-h3">{t}</h3>
-                  <p className="mt-2 text-ink/75">{b}</p>
-                </div>
+            <h2 id="why-title" className="t-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]">Free Plans Are Everywhere.<br />Making One Fit Your Life Isn't.</h2>
+            <ul className="mt-10 grid gap-3 md:grid-cols-3">
+              {whyPeakx.map(({ icon: Icon, title, body }) => (
+                <li key={title} className="flex items-center gap-4 rounded-[20px] bg-white p-5">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-green text-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+                  <div>
+                    <h3 className="text-lg font-bold leading-snug">{title}</h3>
+                    <p className="mt-0.5 text-ink/75">{body}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

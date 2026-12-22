@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Lock } from "lucide-react";
 import { site } from "@/lib/config";
 import { isTestVisit, metaCookies, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -239,19 +239,18 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
               </button>
             )}
           </div>
-          {step === 0 && (
-            <p className="mt-3 text-center text-sm text-ink/70">Step 2: your contact details, then you pick a time and pay ₹99 on Topmate.</p>
-          )}
-          {step === STEPS.length - 1 && status !== "error" && (
-            <p className="mt-3 text-center text-sm text-ink/70">Next: choose a time and pay ₹99 securely on Topmate.</p>
-          )}
           {status === "error" && (
             <p role="alert" className="mt-3 text-sm font-semibold text-red-700">
               Sorry, your details didn't send. Please check your connection and try again
               {site.whatsapp ? <> or <a className="underline" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Bhavika, I'd like to apply for coaching.")}`}>message us on WhatsApp</a></> : null}.
             </p>
           )}
-          <p className="mt-4 text-[0.8125rem] text-ink/70">Your information will only be shared with Bhavika and her team to contact you about coaching. <a href="/privacy" className="underline">Read our Privacy Policy.</a></p>
+          <div className="mt-4 text-balance text-center text-sm leading-relaxed text-ink/70">
+            <p>After this form, pick a time and pay ₹99 on Topmate.</p>
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 border-t border-ink/10 pt-3 text-[0.8125rem]">
+              <Lock className="h-3.5 w-3.5" aria-hidden /> We use your details to arrange your call. <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a>
+            </p>
+          </div>
         </form>
       )}
     </div>

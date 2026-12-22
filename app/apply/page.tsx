@@ -41,7 +41,7 @@ export default function ApplyPage() {
                   "Diet built from the Indian home food you already eat",
                   "Training for home or gym, with weekly form reviews",
                   "Weekly check-ins and WhatsApp access to your coach",
-                  "Miss your agreed target after doing the work? Coaching continues free",
+                  "Miss your agreed target after doing the work? Bhavika keeps coaching you at no cost",
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-green text-ink"><Check className="h-3.5 w-3.5" aria-hidden /></span>{t}</li>
                 ))}

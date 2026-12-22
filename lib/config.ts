@@ -50,9 +50,9 @@ export const landing = {
   guideName: "Bhavika's fat-loss guide",
   // "Your ₹99 Discovery Call Includes" on /start, beside the form
   offerItems: [
-    { tag: "₹99", title: "A 30-Minute Call with Bhavika", body: "Discuss your fitness goals, daily routine and challenges in a one-on-one conversation." },
-    { tag: "FREE", title: "Bhavika's Fat-Loss Guide, Free", body: "Get practical guidance to help you understand your fitness journey." },
-    { tag: "FREE", title: "One Month of PeakX Dashboard, Free", body: "Get access to the PeakX Dashboard for one month." },
+    { tag: "₹99", title: "30 Minutes, One-on-One with Bhavika", body: "Talk through your goals, your routine and what's in your way." },
+    { tag: "FREE", title: "Bhavika's Fat-Loss Guide", body: "Practical advice you can start using straight away." },
+    { tag: "FREE", title: "A Month on the PeakX Dashboard", body: "Track your meals, workouts and progress in one place." },
   ],
   conditions: ["PCOS", "Thyroid", "Postpartum Fitness"],
 };
