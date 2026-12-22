@@ -72,15 +72,13 @@ function MobileStart() {
         </div>
       </section>
 
-      {/* The 5-minute landscape video, after the form so it never delays booking. Shown once it's set in lib/config.ts */}
-      {landing.introVideo.src && (
-        <section aria-labelledby="m-video" className="bg-black px-4 pb-8 sm:px-8">
-          <div className="mx-auto max-w-[560px]">
-            <h2 id="m-video" className="t-display mb-3 text-[1.35rem] leading-tight">{landing.introVideo.title}</h2>
-            <IntroVideo src={landing.introVideo.src} poster={landing.introVideo.poster} title={landing.introVideo.title} length={landing.introVideo.length} />
-          </div>
-        </section>
-      )}
+      {/* The 5-minute landscape video, after the form so it never delays booking. Set it in lib/config.ts */}
+      <section aria-labelledby="m-video" className="bg-black px-4 pb-8 sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-video" className="t-display mb-3 text-[1.35rem] leading-tight">{landing.introVideo.title}</h2>
+          <IntroVideo {...landing.introVideo} />
+        </div>
+      </section>
 
       {/* 2. Trust indicators */}
       <section aria-label="Why PeakX" className="border-y border-white/10 bg-carbon px-4 py-5 sm:px-8">
@@ -289,6 +287,14 @@ export default function StartPage() {
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+
+        {/* The same landscape video as on phones */}
+        <section aria-labelledby="video-title" className="bg-black pb-20">
+          <div className="mx-auto max-w-[1000px] px-8">
+            <h2 id="video-title" className="t-display t-h2 mb-8 text-center">{landing.introVideo.title}</h2>
+            <IntroVideo {...landing.introVideo} />
           </div>
         </section>
 

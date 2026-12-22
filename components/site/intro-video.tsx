@@ -8,7 +8,7 @@ import { track } from "@/lib/track";
  * A long landscape video (16:9) that plays only when tapped, with sound and controls.
  * `src` can be an MP4 file (/media/...) or a YouTube link. Nothing downloads until the tap,
  * so it costs the page no speed: a YouTube player loads only then, and an MP4 only fetches
- * its first frames once play starts.
+ * its first frames once play starts. With no `src` yet, it shows an empty box that holds the space.
  */
 function youTubeId(url: string) {
   const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
@@ -20,6 +20,17 @@ export default function IntroVideo({ src, poster, title, length }: { src: string
   const yt = youTubeId(src);
   const cover = poster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "");
   const start = () => { setOn(true); track("ViewContent", { content_name: "intro_video" }); };
+
+  if (!src) {
+    return (
+      <div className="grid aspect-video w-full place-items-center rounded-[20px] border border-white/15 bg-carbon-2">
+        <div className="grid justify-items-center gap-3 text-white/70">
+          <span aria-hidden className="grid h-16 w-16 place-items-center rounded-full border border-white/25"><Play className="ml-1 h-7 w-7" /></span>
+          <p className="text-sm font-semibold">Video coming soon</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-carbon-2">

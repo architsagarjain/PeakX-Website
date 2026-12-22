@@ -32,9 +32,10 @@ export const landing = {
   photo: "/media/bhavika/hero.webp", // reading on her terrace
   video: "", // e.g. "/media/bhavika/intro.mp4" (the photo becomes its poster)
   aboutPhoto: "/media/bhavika/at-work.webp", // at her desk
-  // The 5-minute landscape (16:9) video, shown on phones right after the booking form. Plays only when
-  // tapped. src: a YouTube link (recommended for a video this long: free to stream, works on every phone)
-  // or an MP4 in /public/media/. poster: a 16:9 cover image, optional with YouTube. Hidden while src is "".
+  // The 5-minute landscape (16:9) video on /start: after the booking form on phones, below the hero on
+  // desktop. Plays only when tapped. src: a YouTube link (best for a video this long) or an MP4 in
+  // /public/media/. poster: a 16:9 cover image, optional with YouTube. While src is "", a
+  // "Video coming soon" box holds the space.
   introVideo: { src: "", poster: "", title: "Watch Before You Book", length: "5 min" },
   // Shown once, beside the hero button. The other credentials live in "Meet Bhavika".
   // Trust pills under the hero button. Add an href (certificate, press link, Instagram highlight) to
