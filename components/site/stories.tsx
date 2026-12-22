@@ -98,14 +98,14 @@ export default function Stories({
         <div className={`flex flex-wrap items-end justify-between ${small ? "mb-5 gap-4" : "mb-12 gap-8"}`}>
           <div>
             <h2 id={`${id}-title`} className={small ? "t-display text-[1.6rem] leading-tight" : "t-display t-h2 max-w-[13ch]"}>{title}</h2>
-            <p className={small ? "mt-2 text-white/70" : "mt-5 text-lg text-white/70"}>{intro}</p>
+            {intro && <p className={small ? "mt-2 text-white/70" : "mt-5 text-lg text-white/70"}>{intro}</p>}
           </div>
           <div className={small ? "hidden" : "flex gap-2"}>
             <button type="button" onClick={() => step(-1)} aria-label="Previous stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronLeft className="h-5 w-5" /></button>
             <button type="button" onClick={() => step(1)} aria-label="Next stories" className="grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-white/20 hover:border-white"><ChevronRight className="h-5 w-5" /></button>
           </div>
         </div>
-        <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
+        <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory scroll-px-4 sm:scroll-px-8 auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
           {real.map((s, i) => <Card key={i} s={s} />)}
         </ul>
         <p className="mt-4 text-sm text-white/65">{note}</p>

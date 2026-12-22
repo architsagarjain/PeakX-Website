@@ -25,11 +25,6 @@ const CTA = "Book Your ₹99 Discovery Call";
 
 /* ── Phone version (below 1024 px): its own shorter copy, the booking form first ── */
 const M_CTA = "Book Now";
-const mTrust = [
-  { icon: UserCheck, label: "Expert-Led Guidance" },
-  { icon: ClipboardList, label: "Personalised Fitness Plans" },
-  { icon: LineChart, label: "Track Your Progress" },
-];
 const mWhy = [
   { icon: Sparkles, label: "Personalised Approach" },
   { icon: UserCheck, label: "Expert Guidance" },
@@ -43,14 +38,23 @@ const mShots = [
   { src: "/media/dashboard/meals.webp", alt: "PeakX Dashboard weekly plan: the day's workout and meals against the calorie target" },
 ];
 const mBonuses = [
-  { icon: BookOpen, title: "Bhavika's Fat-Loss Guide", body: "A guide to help you get started." },
-  { icon: LayoutDashboard, title: "1 Month of Free PeakX Dashboard Access", body: "Track your fitness journey at no extra cost." },
+  { icon: BookOpen, title: "Bhavika's Fat-Loss Guide" },
+  { icon: LayoutDashboard, title: "1 Month of PeakX Dashboard" },
 ];
 const mSteps = [
-  { title: "Book Your Call", body: "Choose a time that suits you and pay ₹99 on Topmate." },
-  { title: "Talk to Bhavika", body: "Spend 30 minutes on your goals, food and routine." },
-  { title: "Choose Your Programme", body: "If coaching suits you, she explains the options and prices. Your plan is made once you join." },
+  { title: "Book Your Call", body: "Pick a time and pay ₹99 on Topmate." },
+  { title: "Talk to Bhavika", body: "30 minutes on your goals, food and routine." },
+  { title: "Choose Your Programme", body: "Hear the options and prices, then decide." },
 ];
+// Short answers for phones, only the questions that hold up a booking. The full set is lpFaqs (desktop).
+const mFaqs = [
+  { q: "Will I get a plan on the call?", a: "No. The call is to understand your goals and see if coaching suits you. Your plan is made once you join." },
+  { q: "How much does coaching cost?", a: "Programmes run for 12, 24 or 48 weeks. Bhavika shares the prices on your call, and you don't have to join." },
+  { q: "I have PCOS or thyroid issues, or just had a baby. Can I join?", a: "Yes. Tell Bhavika on your call. She may ask you to check with your doctor first." },
+  { q: "Do I need a gym?", a: "No. A pair of dumbbells at home is enough." },
+  { q: "Can I reschedule or get a refund?", a: "You can reschedule up to 4 hours before your call. Missed calls can't be moved or refunded." },
+];
+const mCoach = ["Former National-Level Badminton Player", "NASM / AFAA Nutrition", "Featured in Times Square, New York"];
 const mProof = [["500+", "women coached"], ["880+", "bookings on Topmate"], ["ISSA", "certified coach"]];
 const mH2 = "t-display text-[1.6rem] leading-tight";
 
@@ -69,7 +73,7 @@ function MobileStart() {
             {mProof.map(([n, l]) => <li key={l} className="text-[0.8125rem] leading-tight text-white/75"><span className="block text-lg font-bold text-green">{n}</span>{l}</li>)}
           </ul>
           <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">Akshara, a dentist, lost 5 kg of fat in 90 days. <span className="text-white/60">Results vary.</span></p>
-          <div className="mt-4"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes on video with Bhavika, plus her fat-loss guide and a month of the PeakX Dashboard, free." /></div>
+          <div className="mt-4"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes with Bhavika, plus 2 free bonuses." /></div>
         </div>
       </section>
 
@@ -81,28 +85,20 @@ function MobileStart() {
         </div>
       </section>
 
-      {/* 2. Trust indicators */}
-      <section aria-label="Why PeakX" className="border-y border-white/10 bg-carbon px-4 py-5 sm:px-8">
-        <ul className="mx-auto grid max-w-[560px] grid-cols-3 gap-2 text-center">
-          {mTrust.map(({ icon: Icon, label }) => (
-            <li key={label} className="grid justify-items-center gap-2 text-[0.8125rem] font-semibold leading-snug">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-green text-ink"><Icon className="h-4 w-4" aria-hidden /></span>{label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* 3. Testimonials, swipeable */}
-      <Stories id="stories-m" small title="Real People. Real Progress." intro="See how others are transforming their fitness journeys." note="Results vary from person to person and depend on following the plan and completing regular check-ins." />
+      <Stories id="stories-m" small title="Real People. Real Progress." intro="" note="Results vary and depend on following the plan." />
 
-      {/* Who the call is with */}
+      {/* Bhavika's credentials (the first proof points are in the hero) */}
       <section aria-labelledby="m-coach" className="bg-carbon px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-coach" className={mH2}>Meet Your Coach, Bhavika</h2>
-          <ul className="mt-4 grid gap-2.5">
-            {aboutBhavika.map((t) => <li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>)}
-          </ul>
-          <p className="mt-5 text-sm font-semibold text-white/75">She also coaches women with:</p>
+          <h2 id="m-coach" className={mH2}>Meet Bhavika</h2>
+          <div className="mt-4 grid grid-cols-[112px_1fr] items-center gap-4">
+            <Image src={landing.aboutPhoto} alt="Bhavika Agarwal at work" width={224} height={280} sizes="112px" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+            <ul className="grid gap-2.5 text-[0.9375rem] leading-snug">
+              {mCoach.map((t) => <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden />{t}</li>)}
+            </ul>
+          </div>
+          <p className="mt-5 text-sm text-white/75">Coaches women with</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {landing.conditions.map((c) => <li key={c} className="rounded-full bg-green px-3.5 py-1.5 text-sm font-bold text-ink">{c}</li>)}
           </ul>
@@ -112,9 +108,7 @@ function MobileStart() {
       {/* 4. Why PeakX */}
       <section aria-labelledby="m-why" className="bg-paper px-4 py-8 text-ink sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink/70">Why PeakX?</p>
-          <h2 id="m-why" className={`${mH2} mt-2`}>Fitness That Fits Your Life.</h2>
-          <p className="mt-2 text-ink/75">No one-size-fits-all plans. Get guidance designed around your goals, lifestyle and progress.</p>
+          <h2 id="m-why" className={mH2}>Fitness That Fits Your Life.</h2>
           <ul className="mt-5 grid grid-cols-2 gap-2">
             {mWhy.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-2.5 rounded-2xl bg-white p-3.5 text-[0.9375rem] font-semibold leading-snug"><Icon className="h-5 w-5 shrink-0 text-green-deep" aria-hidden />{label}</li>
@@ -126,32 +120,28 @@ function MobileStart() {
       {/* 5. PeakX Dashboard, real screens with sample data */}
       <section aria-labelledby="m-dash" className="overflow-hidden bg-black py-8">
         <div className="mx-auto max-w-[560px] px-4 sm:px-8">
-          <h2 id="m-dash" className={mH2}>Your Fitness Journey, All in One Place.</h2>
-          <p className="mt-2 text-white/70">Track your workouts, monitor progress and stay on top of your fitness goals with the PeakX Dashboard.</p>
-          <ul className="-mx-4 mt-5 grid snap-x snap-mandatory auto-cols-[62%] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8">
+          <h2 id="m-dash" className={mH2}>Track It All in One Place.</h2>
+          <ul className="-mx-4 mt-5 grid snap-x snap-mandatory scroll-px-4 sm:scroll-px-8 auto-cols-[62%] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:px-8">
             {mShots.map((d) => (
               <li key={d.src} className="snap-start overflow-hidden rounded-[22px] border border-white/10">
                 <Image src={d.src} alt={d.alt} width={540} height={1080} sizes="62vw" className="h-auto w-full" />
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-white/60">Screens from the PeakX Dashboard, shown with sample data.</p>
+          <p className="mt-2 text-xs text-white/60">PeakX Dashboard, shown with sample data.</p>
         </div>
       </section>
 
       {/* 6. Free bonuses */}
       <section aria-labelledby="m-bonus" className="bg-carbon px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-bonus" className={mH2}>A Little Extra. On Us.</h2>
-          <p className="mt-2 text-white/70">Get more value with these complimentary benefits:</p>
-          <ul className="mt-5 grid gap-3">
-            {mBonuses.map(({ icon: Icon, title, body }) => (
-              <li key={title} className="grid grid-cols-[40px_1fr] items-start gap-3 rounded-2xl border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-4">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-green text-ink"><Icon className="h-5 w-5" aria-hidden /></span>
-                <div>
-                  <h3 className="font-bold">{title} <span className="ml-1 rounded-full bg-green/15 px-2 py-0.5 align-middle text-[0.6875rem] font-bold tracking-[0.12em] text-green">FREE</span></h3>
-                  <p className="mt-1 text-white/70">{body}</p>
-                </div>
+          <h2 id="m-bonus" className={mH2}>Free With Your ₹99 Call</h2>
+          <ul className="mt-5 grid gap-2.5">
+            {mBonuses.map(({ icon: Icon, title }) => (
+              <li key={title} className="flex items-center gap-3 rounded-2xl border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-green text-ink"><Icon className="h-5 w-5" aria-hidden /></span>
+                <span className="flex-1 font-bold leading-snug">{title}</span>
+                <span className="rounded-full bg-green/15 px-2 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-green">FREE</span>
               </li>
             ))}
           </ul>
@@ -161,7 +151,7 @@ function MobileStart() {
       {/* 7. How it works */}
       <section aria-labelledby="m-how" className="bg-black px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-how" className={mH2}>Getting Started Is Easy.</h2>
+          <h2 id="m-how" className={mH2}>How It Works</h2>
           <ol className="mt-5 grid gap-3">
             {mSteps.map(({ title, body }, i) => (
               <li key={title} className="grid grid-cols-[44px_1fr] items-center gap-3 rounded-2xl bg-carbon-2 p-4">
@@ -176,9 +166,8 @@ function MobileStart() {
       {/* The guarantee, same terms as on desktop */}
       <section aria-labelledby="m-guar" className="bg-green px-4 py-8 text-ink sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-guar" className={mH2}>{guaranteeCopy.title}</h2>
-          <p className="mt-3 font-medium">{guaranteeCopy.body[0]}</p>
-          <p className="mt-4 font-bold">{guaranteeCopy.lead}</p>
+          <h2 id="m-guar" className={mH2}>Miss Your 12-Week Target? Your Coaching Continues Free.</h2>
+          <p className="mt-3 text-sm font-bold">{guaranteeCopy.lead}</p>
           <ul className="mt-2 grid gap-2">
             {guaranteeCopy.conditions.map((t) => <li key={t} className="flex items-center gap-2.5 font-semibold"><Check className="h-5 w-5 shrink-0" aria-hidden />{t}</li>)}
           </ul>
@@ -188,14 +177,14 @@ function MobileStart() {
       {/* 8. FAQs */}
       <section aria-labelledby="m-faq" className="border-t border-white/10 bg-black px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h2 id="m-faq" className={mH2}>Frequently Asked Questions</h2>
+          <h2 id="m-faq" className={mH2}>Before You Book</h2>
           <div className="mt-3">
-            {lpFaqs.map((f) => (
+            {mFaqs.map((f) => (
               <details key={f.q} className="group border-b border-white/15">
                 <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                   {f.q}<Plus className="h-5 w-5 shrink-0 text-green transition-transform group-open:rotate-45" aria-hidden />
                 </summary>
-                <p className="whitespace-pre-line pb-4 text-white/70">{f.a}</p>
+                <p className="pb-4 text-white/70">{f.a}</p>
               </details>
             ))}
           </div>
@@ -206,8 +195,7 @@ function MobileStart() {
       <section aria-labelledby="m-final" data-cta-zone className="bg-carbon px-4 py-10 text-center sm:px-8">
         <div className="mx-auto max-w-[560px]">
           <h2 id="m-final" className={mH2}>Ready to Take the First Step?</h2>
-          <p className="mt-2 text-white/75">Your fitness goals deserve a plan.<br />Book your session with PeakX today.</p>
-          <p className="mt-1 font-semibold text-green">Let's get started.</p>
+          <p className="mt-2 text-white/75">30 minutes with Bhavika for ₹99.</p>
           <Link href="#book" className="btn btn-green mt-5 w-full">{M_CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
         </div>
       </section>
