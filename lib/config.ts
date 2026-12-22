@@ -42,6 +42,7 @@ export const landing = {
   // make one a link to its evidence.
   proof: [
     { label: "500+ Women Coached", href: "" },
+    { label: "880+ Bookings on Topmate", href: "" }, // her Topmate page showed 888 across all services, Dec 2026
     { label: "Featured in Times Square, New York", href: "" },
     { label: "ISSA-Certified Coach", href: "" },
   ],

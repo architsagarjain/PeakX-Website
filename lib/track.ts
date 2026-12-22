@@ -1,6 +1,17 @@
 type Fbq = (cmd: string, ev: string, data?: Record<string, unknown>, opts?: { eventID?: string }) => void;
 
 /**
+ * Test visits: automated browsers, and any browser that has opened a page with ?notrack=1 (remembered;
+ * ?notrack=0 turns tracking back on). The pixel and Clarity don't load for them. The expression is
+ * shared with the inline tracker scripts.
+ */
+export const TEST_VISIT_JS = `(function(){try{var q=new URLSearchParams(location.search).get("notrack");if(q==="1")localStorage.setItem("peakx_notrack","1");if(q==="0")localStorage.removeItem("peakx_notrack");return navigator.webdriver===true||q==="1"||localStorage.getItem("peakx_notrack")==="1"}catch(e){return navigator.webdriver===true}})()`;
+
+export function isTestVisit() {
+  try { return navigator.webdriver === true || localStorage.getItem("peakx_notrack") === "1"; } catch { return false; }
+}
+
+/**
  * Fire a Meta Pixel event if the pixel is loaded. Safe to call anywhere on the client.
  * Standard events go through "track", anything else through "trackCustom". Pass eventID when the
  * server sends the same event through the Conversions API, so Meta counts it once.

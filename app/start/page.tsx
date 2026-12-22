@@ -47,16 +47,11 @@ const mBonuses = [
   { icon: LayoutDashboard, title: "1 Month of Free PeakX Dashboard Access", body: "Track your fitness journey at no extra cost." },
 ];
 const mSteps = [
-  { title: "Book Your Session", body: "Choose a convenient time." },
-  { title: "Get Your Plan", body: "Understand the right approach for your goals." },
-  { title: "Track Your Progress", body: "Stay consistent and monitor your journey." },
+  { title: "Book Your Call", body: "Choose a time that suits you and pay ₹99 on Topmate." },
+  { title: "Talk to Bhavika", body: "Spend 30 minutes on your goals, food and routine." },
+  { title: "Choose Your Programme", body: "If coaching suits you, she explains the options and prices. Your plan is made once you join." },
 ];
-const mFaqs = [
-  { q: "Who is PeakX for?", a: "Anyone looking for structured, personalised fitness guidance." },
-  { q: "Do I need prior fitness experience?", a: "No. Your fitness journey can start wherever you are." },
-  { q: "What do I get with PeakX?", a: "You get access to the fitness guidance and dashboard benefits outlined above." },
-  { q: "How do I get started?", a: "Simply book your session using the booking form on this page." },
-];
+const mProof = [["500+", "women coached"], ["880+", "bookings on Topmate"], ["ISSA", "certified coach"]];
 const mH2 = "t-display text-[1.6rem] leading-tight";
 
 function MobileStart() {
@@ -65,10 +60,16 @@ function MobileStart() {
       {/* 1. Hero with the booking form straight away: no image before it */}
       <section id="book" data-cta-zone aria-labelledby="m-title" className="scroll-mt-2 bg-black px-4 pb-8 pt-[84px] sm:px-8">
         <div className="mx-auto max-w-[560px]">
-          <h1 id="m-title" className="t-display text-[2rem] leading-[1.05]">Your Fitness Journey Starts Here.</h1>
-          <p className="mt-3 text-white/75">Personalised fitness guidance to help you reach your goals.</p>
-          <p className="mt-1 font-semibold text-green">Book your session today.</p>
-          <div className="mt-5"><ApplyForm id="start-apply-m" heading={CTA} /></div>
+          <div className="flex items-center gap-3">
+            <Image src="/media/bhavika/face.webp" alt="Bhavika Agarwal" width={48} height={48} priority unoptimized className="h-12 w-12 rounded-full border-2 border-green object-cover" />
+            <p className="text-sm leading-snug text-white/75">1-on-1 coaching with<br /><span className="text-base font-bold text-white">Bhavika Agarwal</span></p>
+          </div>
+          <h1 id="m-title" className="t-display mt-3 text-[1.75rem] leading-[1.08]">Get Fit Without Giving Up Your Favourite Foods.</h1>
+          <ul aria-label="Why women trust Bhavika" className="mt-4 grid grid-cols-3 gap-2">
+            {mProof.map(([n, l]) => <li key={l} className="text-[0.8125rem] leading-tight text-white/75"><span className="block text-lg font-bold text-green">{n}</span>{l}</li>)}
+          </ul>
+          <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">Akshara, a dentist, lost 5 kg of fat in 90 days. <span className="text-white/60">Results vary.</span></p>
+          <div className="mt-4"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes on video with Bhavika, plus her fat-loss guide and a month of the PeakX Dashboard, free." /></div>
         </div>
       </section>
 
@@ -93,6 +94,20 @@ function MobileStart() {
 
       {/* 3. Testimonials, swipeable */}
       <Stories id="stories-m" small title="Real People. Real Progress." intro="See how others are transforming their fitness journeys." note="Results vary from person to person and depend on following the plan and completing regular check-ins." />
+
+      {/* Who the call is with */}
+      <section aria-labelledby="m-coach" className="bg-carbon px-4 py-8 sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-coach" className={mH2}>Meet Your Coach, Bhavika</h2>
+          <ul className="mt-4 grid gap-2.5">
+            {aboutBhavika.map((t) => <li key={t} className="flex items-center gap-3"><Check className="h-5 w-5 shrink-0 text-green" aria-hidden />{t}</li>)}
+          </ul>
+          <p className="mt-5 text-sm font-semibold text-white/75">She also coaches women with:</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {landing.conditions.map((c) => <li key={c} className="rounded-full bg-green px-3.5 py-1.5 text-sm font-bold text-ink">{c}</li>)}
+          </ul>
+        </div>
+      </section>
 
       {/* 4. Why PeakX */}
       <section aria-labelledby="m-why" className="bg-paper px-4 py-8 text-ink sm:px-8">
@@ -158,17 +173,29 @@ function MobileStart() {
         </div>
       </section>
 
+      {/* The guarantee, same terms as on desktop */}
+      <section aria-labelledby="m-guar" className="bg-green px-4 py-8 text-ink sm:px-8">
+        <div className="mx-auto max-w-[560px]">
+          <h2 id="m-guar" className={mH2}>{guaranteeCopy.title}</h2>
+          <p className="mt-3 font-medium">{guaranteeCopy.body[0]}</p>
+          <p className="mt-4 font-bold">{guaranteeCopy.lead}</p>
+          <ul className="mt-2 grid gap-2">
+            {guaranteeCopy.conditions.map((t) => <li key={t} className="flex items-center gap-2.5 font-semibold"><Check className="h-5 w-5 shrink-0" aria-hidden />{t}</li>)}
+          </ul>
+        </div>
+      </section>
+
       {/* 8. FAQs */}
       <section aria-labelledby="m-faq" className="border-t border-white/10 bg-black px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[560px]">
           <h2 id="m-faq" className={mH2}>Frequently Asked Questions</h2>
           <div className="mt-3">
-            {mFaqs.map((f) => (
+            {lpFaqs.map((f) => (
               <details key={f.q} className="group border-b border-white/15">
                 <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
                   {f.q}<Plus className="h-5 w-5 shrink-0 text-green transition-transform group-open:rotate-45" aria-hidden />
                 </summary>
-                <p className="pb-4 text-white/70">{f.a}</p>
+                <p className="whitespace-pre-line pb-4 text-white/70">{f.a}</p>
               </details>
             ))}
           </div>
@@ -235,6 +262,8 @@ const lpFaqs = [
   { q: "I have PCOS, thyroid issues or recently had a baby. Can I still join?", a: "Yes! Bhavika works with women who have PCOS, thyroid conditions or are recovering after pregnancy.\n\nYour plan will be designed around your needs. Mention your condition on your discovery call. Bhavika may also recommend checking with your doctor before starting." },
   { q: "Will I have to give up rice, sweets or my favourite foods?", a: "Not at all!\n\nYour diet plan is designed around the foods you already enjoy. You'll learn how to manage portions and balance your meals without completely giving up your favourites." },
   { q: "Do I need a gym membership?", a: "No. You can work out at home with a pair of dumbbells or at a gym.\n\nJust let Bhavika know what equipment you have access to on your discovery call." },
+  // From the reschedule policy on Bhavika's Topmate page. Keep the two the same.
+  { q: "Can I reschedule or get a refund?", a: "You can reschedule up to 4 hours before your call. If you miss the call without rescheduling, it can't be moved or refunded." },
   { q: "I live in the US. Can I join the programme?", a: "Yes! Many of Bhavika's clients are based in the US.\n\nCheck-ins happen over WhatsApp and email, and calls are scheduled at a time that works for you. Different time zones won't be a problem." },
 ];
 
@@ -325,7 +354,7 @@ export default function StartPage() {
               <p className="mt-5 max-w-[46ch] text-lg text-white/70">Answer a few quick questions so Bhavika can understand your fitness goals before your discovery call.</p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <ApplyForm id="start-apply" heading={CTA} />
+              <ApplyForm short id="start-apply" heading={CTA} />
             </div>
             <div aria-labelledby="offer-title" role="region" className="self-start rounded-[28px] border border-green/40 bg-[linear-gradient(160deg,#0d140d,#050805)] p-6 sm:p-8">
               <h2 id="offer-title" className="t-display text-[clamp(1.5rem,4.6vw,2.2rem)]">Your ₹99 Discovery Call Includes</h2>

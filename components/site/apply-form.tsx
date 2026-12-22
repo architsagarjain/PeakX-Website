@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { site } from "@/lib/config";
-import { metaCookies, track } from "@/lib/track";
+import { isTestVisit, metaCookies, track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 type Values = Record<string, string>;
@@ -12,7 +12,7 @@ type Field =
   | { kind: "select"; name: string; label: string; options: string[] }
   | { kind: "text"; name: string; label: string; type?: "text" | "email" | "tel"; numeric?: "numeric" | "decimal"; auto?: string; hint?: string; optional?: boolean; placeholder?: string; area?: boolean };
 
-const STEPS: { title: string; fields: Field[] }[] = [
+const ALL_STEPS: { title: string; fields: Field[] }[] = [
   {
     title: "About You",
     fields: [
@@ -41,6 +41,19 @@ const ERR: Record<string, string> = {
 // Fields that may be left empty (still checked when filled in)
 const OPTIONAL = new Set(["weight", "profession"]);
 
+/** Topmate's booking page with the name, email and phone already filled in, so nobody types them twice. */
+function bookingLink(v: Values) {
+  const p = new URLSearchParams();
+  if (v.name?.trim()) p.set("name", v.name.trim());
+  if (v.email?.trim()) p.set("email", v.email.trim());
+  const digits = (v.phone ?? "").replace(/\D/g, "");
+  // Only pass a number whose country is clear: with a "+", or a 10-digit Indian mobile
+  if ((v.phone ?? "").trim().startsWith("+")) p.set("phone", `+${digits}`);
+  else if (/^[6-9]\d{9}$/.test(digits)) p.set("phone", `+91${digits}`);
+  const q = p.toString();
+  return q ? `${site.bookingUrl}?${q}` : site.bookingUrl;
+}
+
 function bad(name: string, v = "") {
   const s = v.trim();
   if (!(name in ERR)) return false;
@@ -53,7 +66,9 @@ function bad(name: string, v = "") {
   return false;
 }
 
-export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 minutes", intro }: { id?: string; heading?: string; intro?: string }) {
+/** short: leaves out the optional questions (weight, profession). Used on the ads page, /start. */
+export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 minutes", intro, short = false }: { id?: string; heading?: string; intro?: string; short?: boolean }) {
+  const STEPS = short ? ALL_STEPS.map((s) => ({ ...s, fields: s.fields.filter((f) => !OPTIONAL.has(f.name)) })) : ALL_STEPS;
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>({});
   const [errors, setErrors] = useState<Record<string, boolean>>({});
@@ -117,7 +132,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
         await new Promise((res) => setTimeout(res, 500));
         setDone(true);
         setStatus("idle");
-        window.location.assign(site.bookingUrl);
+        window.location.assign(bookingLink(values));
         return;
       }
       // The same event ID goes to the pixel and to the server's Conversions API call, so Meta counts one Lead
@@ -125,7 +140,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
       const r = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, page: window.location.pathname, submitted_at: new Date().toISOString(), utm: utm.current, event_id: eventId, ...metaCookies() }),
+        body: JSON.stringify({ ...values, page: window.location.pathname, submitted_at: new Date().toISOString(), utm: utm.current, ...(isTestVisit() ? {} : { event_id: eventId, ...metaCookies() }) }),
       });
       if (!r.ok) throw new Error(String(r.status));
       track("Lead", { content_name: "application" }, eventId);
@@ -133,7 +148,7 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
       setStatus("idle");
       // Leaving for Topmate, where the ₹99 is paid. Give the pixel a moment to send before the page changes.
       track("InitiateCheckout", { value: 99, currency: "INR", content_name: "discovery_call" });
-      window.setTimeout(() => window.location.assign(site.bookingUrl), 800);
+      window.setTimeout(() => window.location.assign(bookingLink(values)), 800);
     } catch {
       sending.current = false;
       setStatus("error");
@@ -148,7 +163,8 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
         <div ref={resultRef} tabIndex={-1} className="rise outline-none">
           <h2 className="t-display text-4xl">Thanks{first ? `, ${first}` : ""}. Now choose a time.</h2>
           <p className="mt-4 text-ink/75">Taking you to Bhavika's booking page on Topmate, where you pick a slot for your 30-minute discovery call and pay ₹99 (INR) securely. Your call is confirmed once that payment goes through.</p>
-          <a href={site.bookingUrl} onClick={() => track("Schedule")} className="btn btn-green mt-6 w-full">Choose a time and pay ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></a>
+          {/* The details are added on tap, not in the href, so the trackers on this page never see them */}
+          <a href={site.bookingUrl} onClick={(e) => { e.preventDefault(); track("Schedule"); window.location.assign(bookingLink(values)); }} className="btn btn-green mt-6 w-full">Choose a time and pay ₹99 <ArrowRight className="arrow h-4 w-4" aria-hidden /></a>
           <p className="mt-3 text-sm text-ink/70">Not redirected? Tap the button above.</p>
         </div>
       ) : (
@@ -213,10 +229,12 @@ export default function ApplyForm({ id = "apply-form", heading = "Apply in 3 min
 
           <div className="mt-2 flex gap-2.5">
             {step > 0 && <button type="button" onClick={() => go(step - 1)} className="btn !px-5 shadow-[inset_0_0_0_1.5px_rgb(7_10_7/.25)] hover:shadow-[inset_0_0_0_1.5px_#070a07]">Back</button>}
+            {/* The keys matter: without them React turns this same button into the submit button mid-tap, the
+                tap submits step 2, and it opens full of errors */}
             {step < STEPS.length - 1 ? (
-              <button type="button" onClick={() => check(step) && go(step + 1)} className="btn btn-ink flex-1">Continue <ArrowRight className="arrow h-4 w-4" aria-hidden /></button>
+              <button key="next" type="button" onClick={() => check(step) && go(step + 1)} className="btn btn-ink flex-1">Continue <ArrowRight className="arrow h-4 w-4" aria-hidden /></button>
             ) : (
-              <button type="submit" disabled={status === "sending"} className="btn btn-green flex-1 disabled:opacity-70">
+              <button key="submit" type="submit" disabled={status === "sending"} className="btn btn-green flex-1 disabled:opacity-70">
                 {status === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…</> : <>Continue to booking <ArrowRight className="arrow h-4 w-4" aria-hidden /></>}
               </button>
             )}
