@@ -8,15 +8,21 @@ function Card({ s }: { s: Story }) {
   const [playing, setPlaying] = useState(false);
   const vid = useRef<HTMLVideoElement>(null);
 
-  if (s.type === "shot") {
-    // A story Bhavika already posted (progress photos or a client's message, with its own captions): shown whole
+  if (s.type === "client") {
     return (
-      <li className="snap-start">
-        <div className="overflow-hidden rounded-[22px] bg-carbon">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.src} alt={s.alt} width={720} height={1280} loading="lazy" decoding="async" className="aspect-[9/16] h-auto w-full object-cover object-top" />
-        </div>
-        <p className="mt-3 font-semibold leading-snug">{s.caption}</p>
+      <li className="flex snap-start flex-col overflow-hidden rounded-[22px] border border-white/15 bg-carbon">
+        {"photo" in s ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={s.photo} alt={s.alt} width={640} height={640} loading="lazy" decoding="async" className="aspect-square h-auto w-full object-cover" />
+        ) : (
+          <div className="flex aspect-square flex-col justify-center gap-4 p-6">
+            <Quote className="h-7 w-7 fill-green text-green" aria-hidden />
+            <blockquote className="text-xl font-medium leading-snug">{s.quote}</blockquote>
+          </div>
+        )}
+        <p className="flex items-center justify-between gap-2 whitespace-nowrap border-t border-white/15 px-4 py-3.5 text-[0.9375rem] max-[359px]:px-3 max-[359px]:text-[0.8125rem]">
+          <span className="font-bold">{s.name}</span><span className="font-semibold text-green">{s.result}</span>
+        </p>
       </li>
     );
   }
@@ -108,7 +114,7 @@ export default function Stories({
         <ul ref={rail} className="-mx-4 grid snap-x snap-mandatory scroll-px-4 sm:scroll-px-8 auto-cols-[min(76vw,300px)] grid-flow-col gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8">
           {real.map((s, i) => <Card key={i} s={s} />)}
         </ul>
-        <p className="mt-4 text-sm text-white/65">{note}</p>
+        {note && <p className="mt-4 text-sm text-white/65">{note}</p>}
       </div>
     </section>
   );

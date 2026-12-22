@@ -18,22 +18,22 @@ export type Story =
   | { type: "video"; src: string; poster: string; name: string; meta?: string; result?: string }
   | { type: "photo"; src: string; name: string; meta?: string; result?: string }
   | { type: "quote"; quote: string; name: string; meta?: string; result?: string }
-  // A story image Bhavika already posted on Instagram (it carries its own captions). alt = what it says.
-  // caption: the key outcome in under 32 characters, so it stays on one line, readable under the image (screenshot text is too small on phones)
-  | { type: "shot"; src: string; alt: string; caption: string }
+  // A client card: a square photo or a short quote, with one line under it (name on the left, result on the
+  // right; keep the result under 18 characters so it stays on one line)
+  | { type: "client"; name: string; result: string; photo: string; alt: string }
+  | { type: "client"; name: string; result: string; quote: string }
   | { type: "placeholder"; kind: "video" | "photo" | "quote" };
 
-/* From Bhavika's Instagram highlights ("Transformations", "Client Wins"), resized to 720 px wide.
-   Ones with Instagram-only "DM COACH" prompts were left out or cropped.
-   Client messages come first: Meta reviews the page, and before/after photos should not lead it. */
+/* From Bhavika's Instagram highlights ("Transformations", "Client Wins"). Photos are cropped to the picture
+   itself. Quotes are exact words from the clients' WhatsApp messages: shorten by cutting, never by rewording. */
 export const stories: Story[] = [
-  { type: "shot", src: "/clients/chaya.webp", caption: "5 inches off Chaya's waist", alt: "Chaya's message to Bhavika: coaching was a game-changer; she went from 4,000 to 10,000 steps a day, built a sustainable lifestyle and lost 5 inches from her waist in 3 months." },
-  { type: "shot", src: "/clients/akshara.webp", caption: "Akshara lost 5 kg of fat", alt: "Akshara's letter to Bhavika thanking her for 3 months of follow-ups and support. Akshara lost 5 kg of fat in 90 days while working as a dentist in the Gulf." },
-  { type: "shot", src: "/clients/advaitha.webp", caption: "Advaitha lost 5 kg", alt: "Advaitha's message: working with Bhavika was a great experience, with workout plans built around her schedule, practical diet advice and better sleep. A medical student, she went from 68 kg to 63 kg." },
-  { type: "shot", src: "/clients/poornima.webp", caption: "Poornima ran her first 5K", alt: "Poornima's messages: she feels the change in many aspects of her life after 5 weeks. She went from 69 to 64 kg, ran a 5K for the first time and is preparing for the next one." },
-  { type: "shot", src: "/clients/shruti.webp", caption: "Shruti lost 4 kg with PCOS", alt: "Shruti, a busy working professional: progress photos. She lost 4 kg despite having PCOS." },
-  { type: "shot", src: "/clients/harmanpreet.webp", caption: "Harmanpreet fixed her posture", alt: "Harmanpreet, who works in admin and lives in Canada: progress photos. She fixed her posture, improved her lifestyle and dropped weight." },
-  { type: "shot", src: "/clients/divya.webp", caption: "Divya ran a 10K", alt: "Divya, an NRI who barely had time for herself: progress photos. She lost weight and ran a 10K marathon." },
-  { type: "shot", src: "/clients/nidhi.webp", caption: "Nidhi lost 6 kg as a busy mom", alt: "Nidhi, a mom and working professional in the USA: progress photos. She lost 6 kg while managing work, family and time zones." },
-  { type: "shot", src: "/clients/manjot.webp", caption: "Manjot lost 5 kg during her PhD", alt: "Manjot, a medical student pursuing her PhD and living away from home: progress photos, from 62.7 kg to 57.5 kg." },
+  { type: "client", name: "Shruti", result: "Lost 4 kg", photo: "/clients/shruti-photo.webp", alt: "Shruti's progress photos" },
+  { type: "client", name: "Divya", result: "Ran a 10K", photo: "/clients/divya-photo.webp", alt: "Divya before coaching, and holding her 10K medal" },
+  { type: "client", name: "Nidhi", result: "Lost 6 kg", photo: "/clients/nidhi-photo.webp", alt: "Nidhi's progress photos" },
+  { type: "client", name: "Manjot", result: "Lost 5 kg", photo: "/clients/manjot-photo.webp", alt: "Manjot's progress photos, from 62.7 kg to 57.5 kg" },
+  { type: "client", name: "Harmanpreet", result: "Better posture", photo: "/clients/harmanpreet-photo.webp", alt: "Harmanpreet's progress photos, standing taller" },
+  { type: "client", name: "Chaya", result: "5 inches off waist", quote: "I'm the same person who couldn't even do one single pushup when I started, and today I can do five!" },
+  { type: "client", name: "Akshara", result: "Lost 5 kg of fat", quote: "Anyone looking for a coach — Bhavika is absolutely the one to go to." },
+  { type: "client", name: "Poornima", result: "Ran her first 5K", quote: "I can feel so many small transformations in different aspects of my life." },
+  { type: "client", name: "Advaitha", result: "Lost 5 kg", quote: "Working with Bhavika has been a great experience." },
 ];

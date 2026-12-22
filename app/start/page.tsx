@@ -86,7 +86,7 @@ function MobileStart() {
       </section>
 
       {/* 3. Testimonials, swipeable */}
-      <Stories id="stories-m" small title="Real People. Real Progress." intro="" note="Results vary and depend on following the plan." />
+      <Stories id="stories-m" small title="Real People. Real Progress." intro="" note="" />
 
       {/* Bhavika's credentials (the first proof points are in the hero) */}
       <section aria-labelledby="m-coach" className="bg-carbon px-4 py-8 sm:px-8">
@@ -442,7 +442,7 @@ export default function StartPage() {
           compact
           title="Real Women. Real Journeys. Real Progress."
           intro="Hear from women who completed the 12-week coaching programme and shared their experiences with permission."
-          note="Results vary from person to person and depend on following the plan and completing regular check-ins."
+          note=""
         />
 
         {/* 10. Guarantee */}
