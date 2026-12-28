@@ -61,18 +61,24 @@ const mH2 = "t-display text-[1.6rem] leading-tight";
 function MobileStart() {
   return (
     <div className="lg:hidden">
-      {/* 1. Hero with the booking form straight away: no image before it */}
-      <section id="book" data-cta-zone aria-labelledby="m-title" className="scroll-mt-2 bg-black px-4 pb-8 pt-[84px] sm:px-8">
-        <div className="mx-auto max-w-[560px]">
-          <div className="flex items-center gap-3">
-            <Image src="/media/bhavika/face.webp" alt="Bhavika Agarwal" width={48} height={48} priority unoptimized className="h-12 w-12 rounded-full border-2 border-green object-cover" />
-            <p className="text-sm leading-snug text-white/75">1-on-1 coaching with<br /><span className="text-base font-bold text-white">Bhavika Agarwal</span></p>
-          </div>
-          <h1 id="m-title" className="t-display mt-3 text-[1.75rem] leading-[1.08]">Get Fit Without Giving Up Your Favourite Foods.</h1>
+      {/* 1. Hero: Bhavika's photo behind the logo, fading into the headline, then the booking form. The
+          photo stays short so the form still starts on the first screen */}
+      <section id="book" data-cta-zone aria-labelledby="m-title" className="relative scroll-mt-2 bg-black px-4 pb-8 pt-[186px] sm:px-8 sm:pt-[290px]">
+        <div className="absolute inset-x-0 top-0 h-[270px] overflow-hidden sm:h-[400px]">
+          {/* The empty source keeps desktop from downloading the phone photo */}
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/bhavika/hero-phone.webp" alt="Bhavika Agarwal, PeakX coach" width={1032} height={780} fetchPriority="high" className="h-full w-full object-cover object-top" />
+          </picture>
+          <span aria-hidden className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent via-50% to-black" />
+        </div>
+        <div className="relative mx-auto max-w-[560px]">
+          <p className="text-sm leading-snug text-white/85 [text-shadow:0_1px_8px_rgb(0_0_0/.8)]">1-on-1 coaching with<br /><span className="text-lg font-bold text-white">Bhavika Agarwal</span></p>
+          <h1 id="m-title" className="t-display mt-2 text-[1.75rem] leading-[1.08]">Get Fit Without Giving Up Your Favourite Foods.</h1>
           <ul aria-label="Why women trust Bhavika" className="mt-4 grid grid-cols-3 gap-2">
             {mProof.map(([n, l]) => <li key={l} className="text-[0.8125rem] leading-tight text-white/75"><span className="block text-lg font-bold text-green">{n}</span>{l}</li>)}
           </ul>
-          <p className="mt-3 border-t border-white/15 pt-3 text-sm text-white/75">Akshara, a dentist, lost 5 kg of fat in 90 days. <span className="text-white/60">Results vary.</span></p>
           <div className="mt-4"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes with Bhavika, plus 2 free bonuses." /></div>
         </div>
       </section>
