@@ -36,7 +36,7 @@ export const landing = {
   // desktop. Plays only when tapped. src: a YouTube link (best for a video this long) or an MP4 in
   // /public/media/. poster: a 16:9 cover image, optional with YouTube. While src is "", a
   // "Video coming soon" box holds the space.
-  introVideo: { src: "", poster: "", title: "Watch Before You Book", length: "5 min" },
+  introVideo: { src: "https://www.youtube.com/watch?v=OtFmdTT3U0Q", poster: "/media/bhavika/intro-video-cover.webp", title: "Watch Before You Book", length: "5 min" },
   // Shown once, beside the hero button. The other credentials live in "Meet Bhavika".
   // Trust pills under the hero button. Add an href (certificate, press link, Instagram highlight) to
   // make one a link to its evidence.

@@ -40,6 +40,7 @@ export default function IntroVideo({ src, poster, title, length }: { src: string
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
           className="absolute inset-0 h-full w-full"
         />
       ) : on ? (
@@ -48,9 +49,10 @@ export default function IntroVideo({ src, poster, title, length }: { src: string
         <button type="button" onClick={start} aria-label={`Play video: ${title}`} className="group absolute inset-0 cursor-pointer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {cover && <img src={cover} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
-          <span aria-hidden className="absolute inset-0 bg-black/25" />
-          <span aria-hidden className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-green text-ink shadow-[0_10px_30px_-8px_rgb(0_0_0/.7)] transition-transform group-hover:scale-105">
-            <Play className="ml-1 h-7 w-7 fill-current" />
+          <span aria-hidden className="absolute inset-0 bg-black/10" />
+          {/* On the empty wall to the right: in the middle it would cover Bhavika's face or name */}
+          <span aria-hidden className="absolute left-[83%] top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-green text-ink lg:h-24 lg:w-24 shadow-[0_10px_30px_-8px_rgb(0_0_0/.7)] transition-transform group-hover:scale-105">
+            <Play className="ml-1 h-7 w-7 fill-current lg:h-10 lg:w-10" />
           </span>
           {length && <span className="absolute bottom-3 right-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">{length}</span>}
         </button>
