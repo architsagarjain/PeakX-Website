@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Play } from "lucide-react";
 import { track } from "@/lib/track";
+import { useSolePlayer, youTubeEmbed, youTubeId } from "@/lib/youtube";
 
 /**
  * A long landscape video (16:9) that plays only when tapped, with sound and controls.
@@ -10,16 +10,11 @@ import { track } from "@/lib/track";
  * so it costs the page no speed: a YouTube player loads only then, and an MP4 only fetches
  * its first frames once play starts. With no `src` yet, it shows an empty box that holds the space.
  */
-function youTubeId(url: string) {
-  const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
-  return m?.[1] ?? null;
-}
-
 export default function IntroVideo({ src, poster, title, length, priority = false }: { src: string; poster?: string; title: string; length?: string; priority?: boolean }) {
-  const [on, setOn] = useState(false);
+  const [on, play] = useSolePlayer();
   const yt = youTubeId(src);
   const cover = poster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "");
-  const start = () => { setOn(true); track("ViewContent", { content_name: "intro_video" }); };
+  const start = () => { play(); track("ViewContent", { content_name: "intro_video" }); };
 
   if (!src) {
     return (
@@ -36,7 +31,7 @@ export default function IntroVideo({ src, poster, title, length, priority = fals
     <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-carbon-2">
       {on && yt ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+          src={youTubeEmbed(yt)}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen

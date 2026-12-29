@@ -2,20 +2,20 @@
    Client stories, shown on the home page, /apply and /start in this order.
    Put media in /public/clients/ and reference it as "/clients/file.mp4".
 
-   { type: "video", src: "/clients/neha.mp4", poster: "/clients/neha.webp",
-     name: "Neha S.", meta: "Product manager, Pune", result: "−6.2 kg in 12 weeks" }
+   { type: "video", src: "<YouTube Short link, or /clients/neha.mp4>", poster: "/clients/neha-reel.webp",
+     name: "Neha", meta: "Product manager", result: "Lost 6 kg in 90 days", length: "1:05" }
+     Videos show in their own row above the photos. poster: a vertical photo of the client.
    { type: "photo", src: "/clients/ritu.webp", name: "Ritu K.", meta: "…", result: "−5 kg" }
    { type: "quote", quote: "Exact words from the client", name: "Ananya", meta: "…", result: "−7 kg" }
 
    - Only publish with the client's written consent.
-   - Videos: vertical 9:16, under 30 s, ~720×1280 H.264 MP4 under 4 MB, plus a poster image.
    - Side-by-side before/after photos are included at the owner's request. Meta can reject ads whose
      landing page shows them; if that happens, remove the progress-photo entries and keep the messages.
    - Use the real result and timeframe. Never round up.
    Placeholder entries show an empty slot. Delete them once real stories are in.
    ───────────────────────────────────────────────────────────── */
 export type Story =
-  | { type: "video"; src: string; poster: string; name: string; meta?: string; result?: string }
+  | { type: "video"; src: string; poster: string; name: string; meta: string; result: string; length?: string }
   | { type: "photo"; src: string; name: string; meta?: string; result?: string }
   | { type: "quote"; quote: string; name: string; meta?: string; result?: string }
   // A client card: a square photo or a short quote, with one line under it (name on the left, result on the
@@ -27,6 +27,10 @@ export type Story =
 /* From Bhavika's Instagram highlights ("Transformations", "Client Wins"). Photos are cropped to the picture
    itself. Quotes are exact words from the clients' WhatsApp messages: shorten by cutting, never by rewording. */
 export const stories: Story[] = [
+  // Results as stated in each video. Varuna's has no weight: the reel says 7 kg, the intro video says 85 to 80 kg.
+  { type: "video", src: "https://youtube.com/shorts/6udVqWBCu9I", poster: "/clients/ruchika-reel.webp", name: "Ruchika", meta: "HR professional", result: "Lost 7 kg in 90 days", length: "1:05" },
+  { type: "video", src: "https://youtube.com/shorts/qh2y1lIbT-4", poster: "/clients/varuna-reel.webp", name: "Varuna", meta: "Mother of 3, business owner", result: "30-minute workouts", length: "0:55" },
+  { type: "video", src: "https://youtube.com/shorts/STqcRUg7TCU", poster: "/clients/priya-reel.webp", name: "Priya", meta: "Cabin crew", result: "6 inches off waist", length: "1:27" },
   { type: "client", name: "Shruti", result: "Lost 4 kg", photo: "/clients/shruti-photo.webp", alt: "Shruti's progress photos" },
   { type: "client", name: "Divya", result: "Ran a 10K", photo: "/clients/divya-photo.webp", alt: "Divya before coaching, and holding her 10K medal" },
   { type: "client", name: "Nidhi", result: "Lost 6 kg", photo: "/clients/nidhi-photo.webp", alt: "Nidhi's progress photos" },
