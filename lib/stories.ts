@@ -27,9 +27,9 @@ export type Story =
 /* From Bhavika's Instagram highlights ("Transformations", "Client Wins"). Photos are cropped to the picture
    itself. Quotes are exact words from the clients' WhatsApp messages: shorten by cutting, never by rewording. */
 export const stories: Story[] = [
-  // Results as stated in each video. Varuna's has no weight: the reel says 7 kg, the intro video says 85 to 80 kg.
+  // Results as stated in each video. Varuna's 7 kg was confirmed by the owner (the intro video still shows 85 to 80 kg).
   { type: "video", src: "https://youtube.com/shorts/6udVqWBCu9I", poster: "/clients/ruchika-reel.webp", name: "Ruchika", meta: "HR professional", result: "Lost 7 kg in 90 days", length: "1:05" },
-  { type: "video", src: "https://youtube.com/shorts/qh2y1lIbT-4", poster: "/clients/varuna-reel.webp", name: "Varuna", meta: "Mother of 3, business owner", result: "30-minute workouts", length: "0:55" },
+  { type: "video", src: "https://youtube.com/shorts/qh2y1lIbT-4", poster: "/clients/varuna-reel.webp", name: "Varuna", meta: "Mother of 3, business owner", result: "Lost 7 kg in 90 days", length: "0:55" },
   { type: "video", src: "https://youtube.com/shorts/STqcRUg7TCU", poster: "/clients/priya-reel.webp", name: "Priya", meta: "Cabin crew", result: "6 inches off waist", length: "1:27" },
   { type: "client", name: "Shruti", result: "Lost 4 kg", photo: "/clients/shruti-photo.webp", alt: "Shruti's progress photos" },
   { type: "client", name: "Divya", result: "Ran a 10K", photo: "/clients/divya-photo.webp", alt: "Divya before coaching, and holding her 10K medal" },
