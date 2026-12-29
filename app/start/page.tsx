@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarCheck, Check, ClipboardList, Dumbbell, HeartHandshake, LayoutDashboard, LineChart, ListChecks, MessageCircle, Plus, Repeat, Sparkles, UserCheck, UtensilsCrossed, Video } from "lucide-react";
 import Image from "next/image";
 import Logo from "@/components/site/logo";
-import LpVideo from "@/components/site/lp-video";
 import IntroVideo from "@/components/site/intro-video";
 import ApplyForm from "@/components/site/apply-form";
 import Stories from "@/components/site/stories";
@@ -61,33 +60,16 @@ const mH2 = "t-display text-[1.6rem] leading-tight";
 function MobileStart() {
   return (
     <div className="lg:hidden">
-      {/* 1. Hero: Bhavika's photo behind the logo, fading into the headline, then the booking form. The
-          photo stays short so the form still starts on the first screen */}
-      <section id="book" data-cta-zone aria-labelledby="m-title" className="relative scroll-mt-2 bg-black px-4 pb-8 pt-[186px] sm:px-8 sm:pt-[290px]">
-        <div className="absolute inset-x-0 top-0 h-[270px] overflow-hidden sm:h-[400px]">
-          {/* The empty source keeps desktop from downloading the phone photo */}
-          <picture>
-            <source media="(min-width: 1024px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/media/bhavika/hero-phone.webp" alt="Bhavika Agarwal, PeakX coach" width={1032} height={780} fetchPriority="high" className="h-full w-full object-cover object-top" />
-          </picture>
-          <span aria-hidden className="absolute inset-0 bg-linear-to-b from-black/40 via-transparent via-50% to-black" />
-        </div>
-        <div className="relative mx-auto max-w-[560px]">
-          <p className="text-sm leading-snug text-white/85 [text-shadow:0_1px_8px_rgb(0_0_0/.8)]">1-on-1 coaching with<br /><span className="text-lg font-bold text-white">Bhavika Agarwal</span></p>
-          <h1 id="m-title" className="t-display mt-2 text-[1.75rem] leading-[1.08]">Get Fit Without Giving Up Your Favourite Foods.</h1>
-          <ul aria-label="Why women trust Bhavika" className="mt-4 grid grid-cols-3 gap-2">
+      {/* 1. Bhavika's video is the first thing on the page, then the headline and the booking form. Kept
+          tight so the form still starts on the first screen */}
+      <section data-cta-zone aria-labelledby="m-title" className="bg-black px-4 pb-8 pt-[68px] sm:px-8 sm:pt-20">
+        <div className="mx-auto max-w-[560px]">
+          <IntroVideo {...landing.introVideo} priority />
+          <h1 id="m-title" className="t-display mt-4 text-[1.75rem] leading-[1.08]">Get Fit Without Giving Up Your Favourite Foods.</h1>
+          <ul aria-label="Why women trust Bhavika" className="mt-3.5 grid grid-cols-3 gap-2">
             {mProof.map(([n, l]) => <li key={l} className="text-[0.8125rem] leading-tight text-white/75"><span className="block text-lg font-bold text-green">{n}</span>{l}</li>)}
           </ul>
-          <div className="mt-4"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes with Bhavika, plus 2 free bonuses." /></div>
-        </div>
-      </section>
-
-      {/* The 5-minute landscape video, after the form so it never delays booking. Set it in lib/config.ts */}
-      <section aria-labelledby="m-video" className="bg-black px-4 pb-8 sm:px-8">
-        <div className="mx-auto max-w-[560px]">
-          <h2 id="m-video" className="t-display mb-3 text-[1.35rem] leading-tight">{landing.introVideo.title}</h2>
-          <IntroVideo {...landing.introVideo} />
+          <div id="book" className="mt-4 scroll-mt-3"><ApplyForm short id="start-apply-m" heading={CTA} intro="30 minutes with Bhavika, plus 2 free bonuses." /></div>
         </div>
       </section>
 
@@ -276,49 +258,27 @@ export default function StartPage() {
         {/* ── Desktop version (1024 px and up) ── */}
         <div className="hidden lg:block">
         {/* 1. Hero */}
-        <section aria-labelledby="lp-title" className="relative isolate bg-black lg:pb-24 lg:pt-28">
-          <div className="mx-auto grid max-w-[1320px] lg:grid-cols-[1fr_420px] lg:items-center lg:gap-20 lg:px-8">
-            <div className="relative lg:order-2">
-              {landing.video ? (
-                <LpVideo src={landing.video} poster={landing.photo} className="h-[40svh] min-h-[240px] [@media(max-height:620px)]:h-[30svh] [@media(max-height:620px)]:min-h-[170px] lg:aspect-[9/16] lg:h-auto lg:min-h-0 lg:rounded-[28px]" />
-              ) : (
-                <div className="relative h-[40svh] min-h-[240px] [@media(max-height:620px)]:h-[30svh] [@media(max-height:620px)]:min-h-[170px] overflow-hidden bg-carbon lg:aspect-[9/16] lg:h-auto lg:min-h-0 lg:rounded-[28px]">
-                  {/* Only screens 1024 px and up fetch the photo; phones get a 1-pixel placeholder */}
-                  <picture>
-                    <source media="(min-width: 1024px)" srcSet={landing.photo} />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Bhavika Agarwal, PeakX coach" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_12%]" />
-                  </picture>
-                </div>
-              )}
-              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(0deg,#000,rgb(0_0_0/0))] lg:hidden" />
-            </div>
-            <div className="relative z-10 -mt-16 px-4 pb-12 sm:px-8 lg:order-1 lg:mt-0 lg:px-0 lg:pb-0">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-green sm:text-sm">Personal 1-on-1 Coaching with Bhavika Agarwal</p>
-              <h1 id="lp-title" className="t-display mt-3 max-w-[13ch] text-[clamp(2rem,6vw,4.6rem)] sm:mt-4">Get Fit Without Giving Up Your Favourite Foods.</h1>
-              <p className="mt-3 max-w-[46ch] text-white/75 sm:mt-5 sm:text-lg">
-                Get a workout and diet plan that fits your lifestyle, routine and food preferences. Join 500+ women who have worked with Bhavika.
-              </p>
-              <p className="mt-2 max-w-[46ch] text-sm font-semibold text-white/80 sm:text-base">No crash diets. No endless hours in the gym. Just a plan that works for you.</p>
-              <Link href="#apply" className="btn btn-green mt-5 w-full sm:mt-7 sm:w-auto">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
-              <ul aria-label="Why women trust Bhavika" className="mt-5 flex flex-wrap gap-2">
-                {landing.proof.map(({ label, href }) => (
-                  <li key={label} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
-                    <Check className="h-4 w-4 text-green" aria-hidden />
-                    {href ? <a href={href} target="_blank" rel="noopener" className="underline underline-offset-4">{label}</a> : label}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <section aria-labelledby="lp-title" className="bg-black px-8 pb-20 pt-[76px] text-center">
+          {/* The video comes first. Its width follows the window height so the headline and button stay on
+              the first screen of a laptop */}
+          <div className="mx-auto w-full min-w-[520px] max-w-[min(1080px,calc((100svh-352px)*16/9))]">
+            <IntroVideo {...landing.introVideo} priority />
           </div>
-        </section>
-
-        {/* The same landscape video as on phones */}
-        <section aria-labelledby="video-title" className="bg-black pb-20">
-          <div className="mx-auto max-w-[1000px] px-8">
-            <h2 id="video-title" className="t-display t-h2 mb-8 text-center">{landing.introVideo.title}</h2>
-            <IntroVideo {...landing.introVideo} />
-          </div>
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.12em] text-green">Personal 1-on-1 Coaching with Bhavika Agarwal</p>
+          <h1 id="lp-title" className="t-display mt-2 text-[clamp(1.75rem,3vw,2.9rem)] leading-[1.1]">Get Fit Without Giving Up Your Favourite Foods.</h1>
+          <p className="mx-auto mt-3 max-w-[70ch] text-white/75">
+            Get a workout and diet plan that fits your lifestyle, routine and food preferences. Join 500+ women who have worked with Bhavika.
+          </p>
+          <Link href="#apply" className="btn btn-green mt-5">{CTA} <ArrowRight className="arrow h-4 w-4" aria-hidden /></Link>
+          <p className="mt-6 font-semibold text-white/80">No crash diets. No endless hours in the gym. Just a plan that works for you.</p>
+          <ul aria-label="Why women trust Bhavika" className="mt-4 flex flex-wrap justify-center gap-2">
+            {landing.proof.map(({ label, href }) => (
+              <li key={label} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
+                <Check className="h-4 w-4 text-green" aria-hidden />
+                {href ? <a href={href} target="_blank" rel="noopener" className="underline underline-offset-4">{label}</a> : label}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* 2. How it works */}

@@ -22,20 +22,13 @@ export const site = {
 
 /* Meta ads landing page (/start).
    Only real photos and video of Bhavika go here: the site's other imagery is AI-generated and shows a
-   fictional woman, so it must never stand in for her. Leave a field "" until the real file exists;
-   the hero is text-only when both photo and video are empty.
-   - photo: portrait of Bhavika, ideally 4:5 or 9:16, at least 900 px wide (/public/media/bhavika/).
-   - video: her intro, vertical 9:16 H.264 MP4 under 8 MB; the photo (or a first-frame still) is its poster.
-   - aboutPhoto: a second photo for "Meet Bhavika"; falls back to the hero photo. */
+   fictional woman, so it must never stand in for her. A second real photo, not used on the page right
+   now, is /media/bhavika/hero.webp (reading on her terrace). */
 export const landing = {
-  // Both cropped from Bhavika's own Instagram highlights ("Coaching Style"), captions removed
-  photo: "/media/bhavika/hero.webp", // reading on her terrace
-  video: "", // e.g. "/media/bhavika/intro.mp4" (the photo becomes its poster)
-  aboutPhoto: "/media/bhavika/at-work.webp", // at her desk
-  // The 5-minute landscape (16:9) video on /start: after the booking form on phones, below the hero on
-  // desktop. Plays only when tapped. src: a YouTube link (best for a video this long) or an MP4 in
-  // /public/media/. poster: a 16:9 cover image, optional with YouTube. While src is "", a
-  // "Video coming soon" box holds the space.
+  aboutPhoto: "/media/bhavika/at-work.webp", // "Meet Bhavika": at her desk
+  // The 5-minute landscape (16:9) video, first thing on /start on phones and desktop. Plays only when
+  // tapped. src: a YouTube link (best for a video this long) or an MP4 in /public/media/. poster: a 16:9
+  // cover image, optional with YouTube. While src is "", a "Video coming soon" box holds the space.
   introVideo: { src: "https://www.youtube.com/watch?v=OtFmdTT3U0Q", poster: "/media/bhavika/intro-video-cover.webp", title: "Watch Before You Book", length: "5 min" },
   // Shown once, beside the hero button. The other credentials live in "Meet Bhavika".
   // Trust pills under the hero button. Add an href (certificate, press link, Instagram highlight) to

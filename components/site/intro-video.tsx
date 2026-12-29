@@ -15,7 +15,7 @@ function youTubeId(url: string) {
   return m?.[1] ?? null;
 }
 
-export default function IntroVideo({ src, poster, title, length }: { src: string; poster?: string; title: string; length?: string }) {
+export default function IntroVideo({ src, poster, title, length, priority = false }: { src: string; poster?: string; title: string; length?: string; priority?: boolean }) {
   const [on, setOn] = useState(false);
   const yt = youTubeId(src);
   const cover = poster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "");
@@ -48,7 +48,7 @@ export default function IntroVideo({ src, poster, title, length }: { src: string
       ) : (
         <button type="button" onClick={start} aria-label={`Play video: ${title}`} className="group absolute inset-0 cursor-pointer">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {cover && <img src={cover} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+          {cover && <img src={cover} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
           <span aria-hidden className="absolute inset-0 bg-black/10" />
           {/* On the empty wall to the right: in the middle it would cover Bhavika's face or name */}
           <span aria-hidden className="absolute left-[83%] top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-green text-ink lg:h-24 lg:w-24 shadow-[0_10px_30px_-8px_rgb(0_0_0/.7)] transition-transform group-hover:scale-105">
